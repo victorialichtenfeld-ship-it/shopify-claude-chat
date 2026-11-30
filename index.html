@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velora — AI Receptionist for Med Spas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500;1,700;1,800&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0B0608;--bg2:#120A0F;--surface:#1A0D15;--surface2:#221220;
+  --border:rgba(212,132,154,.12);--border2:rgba(212,132,154,.22);
+  --rose:#D4849A;--rose2:#F0C4D4;--roseglow:rgba(212,132,154,.6);
+  --rose-d:rgba(212,132,154,.07);--rose-m:rgba(212,132,154,.14);
+  --rose-b:rgba(212,132,154,.26);--rose-g:rgba(212,132,154,.5);
+  --gold:#C49870;--gold2:#EAC8A8;--gold-d:rgba(196,152,112,.08);
+  --ivory:#F5E6EA;--champagne:rgba(232,196,160,.18);
+  --mauve:#8B5A72;--blush:rgba(240,196,212,.06);
+  --cream:#FAE8EF;--text:#FDF2F6;--text-2:#C8AABB;--text-3:#7A6070;--r:18px;
+  --serif:'Cormorant Garamond',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px;opacity:.028}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-18px) rotate(1deg)}}
+@keyframes blink{0%,100%{opacity:1}45%,55%{opacity:.08}}
+@keyframes wave{0%,100%{height:3px}50%{height:22px}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes blobA{0%,100%{border-radius:72% 28% 58% 42%/42% 60% 40% 58%}50%{border-radius:38% 62% 52% 48%/35% 55% 45% 65%}}
+@keyframes blobB{0%,100%{border-radius:45% 55% 68% 32%/55% 42% 58% 45%}50%{border-radius:35% 65% 55% 45%/62% 38% 62% 38%}}
+@keyframes blobC{0%,100%{border-radius:58% 42% 38% 62%/42% 58% 42% 58%}50%{border-radius:42% 58% 62% 38%/62% 42% 58% 42%}}
+@keyframes driftA{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-50px)}}
+@keyframes driftB{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
+@keyframes driftC{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-40px)}}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(212,132,154,.9)}70%{box-shadow:0 0 0 18px rgba(212,132,154,0)}100%{box-shadow:0 0 0 0 rgba(212,132,154,0)}}
+@keyframes cardPop{from{opacity:0;transform:translateY(44px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes typeCursor{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes toastIn{from{opacity:0;transform:translateX(110%) scale(.9)}to{opacity:1;transform:none}}
+@keyframes toastOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(110%) scale(.9)}}
+@keyframes toastBar{from{width:100%}to{width:0}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes borderSpin{to{--angle:360deg}}
+@keyframes heroWordIn{0%{opacity:0;transform:translateY(110%) skewY(5deg)}100%{opacity:1;transform:none}}
+@keyframes textGlow{0%,100%{filter:drop-shadow(0 0 20px rgba(212,132,154,.35))}50%{filter:drop-shadow(0 0 45px rgba(212,132,154,.65))}}
+@keyframes btnGlow{0%,100%{box-shadow:0 6px 30px rgba(212,132,154,.4)}50%{box-shadow:0 12px 55px rgba(212,132,154,.65),0 0 0 10px rgba(212,132,154,.06)}}
+@keyframes scanline{0%{top:-2px}100%{top:100%}}
+@keyframes beam{0%{left:-80px}100%{left:130%}}
+@keyframes auraPulse{0%,100%{opacity:.5}50%{opacity:.75}}
+@keyframes trailFade{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(0) translateY(-14px)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes heroBreath{0%,100%{letter-spacing:-.025em}50%{letter-spacing:-.015em}}
+@keyframes glowTrace{0%{box-shadow:0 0 0 1px rgba(212,132,154,.15),0 0 0 0 rgba(212,132,154,0)}50%{box-shadow:0 0 0 1px rgba(212,132,154,.4),0 0 60px rgba(212,132,154,.12)}100%{box-shadow:0 0 0 1px rgba(212,132,154,.15),0 0 0 0 rgba(212,132,154,0)}}
+@keyframes wordReveal{0%{opacity:0;transform:translateY(60%) skewY(4deg)}100%{opacity:1;transform:none}}
+@keyframes philPulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes tileShimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1);opacity:.5}33%{transform:translate(40px,-30px) scale(1.08);opacity:.7}66%{transform:translate(-25px,20px) scale(.94);opacity:.55}}
+@keyframes stickyIn{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes ripple{0%{transform:scale(0);opacity:.6}100%{transform:scale(4);opacity:0}}
+@keyframes underlineDraw{from{width:0}to{width:100%}}
+@keyframes urgencyPulse{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes calcGlow{0%,100%{box-shadow:0 0 30px rgba(212,132,154,.08)}50%{box-shadow:0 0 60px rgba(212,132,154,.22),0 0 0 1px rgba(212,132,154,.3)}}
+@keyframes glowFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.02)}}
+@keyframes floatNote{0%{transform:translateY(0) translateX(0) scale(1);opacity:1}80%{opacity:.8}100%{transform:translateY(-140px) translateX(var(--dx,20px)) scale(.6);opacity:0}}
+@keyframes radarRing{0%{transform:translate(-50%,-50%) scale(.1);opacity:.9}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@keyframes slotIn{0%{transform:translateY(100%);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes glint{0%{left:-120%}100%{left:160%}}
+@keyframes eyebrowFade{from{opacity:0;letter-spacing:.1em}to{opacity:1;letter-spacing:.24em}}
+@keyframes navIndicator{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes countFinish{0%{filter:drop-shadow(0 0 20px rgba(212,132,154,.3))}40%{filter:drop-shadow(0 0 70px rgba(212,132,154,1)) drop-shadow(0 0 30px rgba(240,196,212,.8))}100%{filter:drop-shadow(0 0 24px rgba(212,132,154,.35))}}
+@keyframes counterPop{0%{transform:scale(1)}40%{transform:scale(1.4);color:#86efac}100%{transform:scale(1)}}
+@keyframes chatIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes faqSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.97)}}
+@keyframes toggleSlide{to{transform:translateX(28px)}}
+@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes gridDrift{0%{background-position:0 0}100%{background-position:100px 100px}}
+@keyframes avRing{0%,100%{box-shadow:0 0 0 0 rgba(212,132,154,.5),0 0 0 0 rgba(212,132,154,.25)}60%{box-shadow:0 0 0 6px rgba(212,132,154,0),0 0 0 12px rgba(212,132,154,0)}}
+@keyframes neonPulse{0%,100%{filter:drop-shadow(0 0 18px rgba(212,132,154,.5)) drop-shadow(0 0 40px rgba(212,132,154,.2))}50%{filter:drop-shadow(0 0 35px rgba(212,132,154,.9)) drop-shadow(0 0 80px rgba(212,132,154,.4)) drop-shadow(0 0 120px rgba(196,149,106,.2))}}
+@keyframes ctaOrb{0%,100%{transform:translate(0,0) scale(1);opacity:.55}33%{transform:translate(80px,-60px) scale(1.15);opacity:.75}66%{transform:translate(-50px,40px) scale(.9);opacity:.5}}
+@keyframes starPop{0%{transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:1}100%{transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(0) rotate(var(--sr));opacity:0}}
+@keyframes scanBeam{0%{top:0%;opacity:.8}100%{top:100%;opacity:0}}
+@keyframes textFlicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.7}94%{opacity:1}96%{opacity:.85}97%{opacity:1}}
+
+/* ── SCROLL PROGRESS ── */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:1001;
+  background:linear-gradient(90deg,var(--rose),var(--rose2),var(--gold),var(--rose));
+  background-size:300%;animation:shimmer 2.5s linear infinite;transition:width .1s linear}
+
+/* ── CURSOR ── */
+#glow{pointer-events:none;position:fixed;width:800px;height:800px;border-radius:50%;
+  transform:translate(-50%,-50%);z-index:9989;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle,rgba(212,132,154,.11) 0%,rgba(196,149,106,.05) 35%,rgba(212,132,154,.02) 60%,transparent 70%)}
+#glow2{pointer-events:none;position:fixed;width:120px;height:120px;border-radius:50%;
+  transform:translate(-50%,-50%);z-index:9988;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle,rgba(212,132,154,.22) 0%,transparent 70%)}
+.cursor-trail{position:fixed;pointer-events:none;z-index:9987;border-radius:50%;
+  transform:translate(-50%,-50%);animation:trailFade .7s ease forwards}
+
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;
+  justify-content:space-between;padding:1rem 5%;
+  background:rgba(11,6,8,.9);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);
+  border-bottom:1px solid rgba(212,132,154,.1);animation:fadeIn .5s ease both}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.32rem;font-weight:800;font-style:italic;
+  text-decoration:none;letter-spacing:-.01em;
+  background:linear-gradient(110deg,var(--rose2),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-logo-sub{font-family:'DM Sans',sans-serif;font-size:.55rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;-webkit-text-fill-color:var(--text-3);
+  background:none;margin-left:.55rem;vertical-align:middle}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-link{font-size:.8rem;color:var(--text-3);text-decoration:none;transition:color .25s;letter-spacing:.02em}
+.nav-link:hover{color:var(--rose)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-signin{font-size:.78rem;color:var(--text-3);background:none;border:none;font-family:inherit;cursor:pointer;transition:color .2s}
+.nav-signin:hover{color:var(--text-2)}
+.nav-cta{background:linear-gradient(110deg,var(--rose),#C06888);color:#08030A;
+  padding:.65rem 1.5rem;border-radius:100px;font-size:.78rem;font-weight:600;
+  border:none;cursor:pointer;font-family:inherit;position:relative;overflow:hidden;
+  animation:btnGlow 3.5s ease-in-out infinite;transition:transform .15s}
+.nav-cta::after{content:'';position:absolute;top:0;left:-80px;width:55px;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-15deg);animation:beam 3s ease-in-out 1.5s infinite}
+.nav-cta:hover{transform:translateY(-1px)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ── HERO ── */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:9rem 5% 5rem;overflow:hidden}
+#aurora{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;filter:blur(110px);animation:auraPulse 7s ease-in-out infinite}
+.blob-a{width:1000px;height:1000px;top:-35%;left:-20%;
+  background:radial-gradient(circle at 40% 40%,rgba(210,80,130,.6),rgba(160,40,100,.38),transparent 70%);
+  animation:blobA 18s ease-in-out infinite,driftA 24s ease-in-out infinite,auraPulse 6s ease-in-out infinite}
+.blob-b{width:900px;height:900px;bottom:-30%;right:-15%;
+  background:radial-gradient(circle at 60% 60%,rgba(180,60,105,.55),rgba(140,30,80,.32),transparent 70%);
+  animation:blobB 22s ease-in-out infinite,driftB 30s ease-in-out infinite,auraPulse 8s ease-in-out 1.5s infinite}
+.blob-c{width:650px;height:650px;top:35%;left:38%;
+  background:radial-gradient(circle,rgba(212,132,154,.28),rgba(196,149,106,.14),rgba(220,100,140,.1),transparent 65%);
+  animation:blobC 16s ease-in-out infinite,driftC 20s ease-in-out infinite,auraPulse 5s ease-in-out 3s infinite}
+canvas#sparks{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-line{position:absolute;top:0;left:0;right:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent 5%,rgba(212,132,154,.3) 30%,rgba(196,149,106,.4) 50%,rgba(212,132,154,.3) 70%,transparent 95%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 430px;gap:4rem;
+  align-items:center;max-width:1220px;margin:0 auto;width:100%}
+@media(max-width:1060px){.hero-grid{grid-template-columns:1fr}}
+.hero-tag{display:inline-flex;align-items:center;gap:.55rem;font-size:.64rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--rose2);
+  background:rgba(212,132,154,.06);border:1px solid rgba(212,132,154,.2);
+  padding:.45rem 1rem;border-radius:100px;margin-bottom:2rem;
+  box-shadow:0 0 24px rgba(212,132,154,.08),inset 0 1px 0 rgba(255,255,255,.06);animation:fadeIn .6s .1s ease both}
+.tag-dot{width:7px;height:7px;border-radius:50%;background:var(--rose);
+  animation:ringPulse 2.2s ease-out infinite;flex-shrink:0;box-shadow:0 0 10px var(--roseglow)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,5.8vw,6.2rem);
+  font-weight:800;line-height:.96;letter-spacing:-.025em;text-wrap:balance;margin-bottom:1.8rem}
+.h1-line{display:block;overflow:hidden;padding-bottom:.12em}
+.h1-line span{display:inline-block;animation:heroWordIn .9s cubic-bezier(.16,1,.3,1) both}
+h1 em{font-style:italic;font-weight:800;
+  background:linear-gradient(118deg,#E8A0B4 0%,#F5D0DC 32%,#DEB4C8 55%,#C4956A 78%,#E8A0B4 100%);
+  background-size:260% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;animation:shimmer 4s linear infinite,textGlow 5s ease-in-out infinite}
+.h1-plain{color:var(--cream);opacity:.92}
+.hero-sub{font-size:1.05rem;color:var(--text-2);line-height:2;max-width:490px;
+  margin-bottom:2.6rem;font-weight:300;animation:fadeUp .7s .92s ease both;opacity:0}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;margin-bottom:2rem;
+  animation:fadeUp .7s 1.06s ease both;opacity:0}
+.hero-proof{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;
+  animation:fadeUp .7s 1.2s ease both;opacity:0}
+.proof-item{font-size:.73rem;color:var(--text-3);display:flex;align-items:center;gap:.4rem}
+.proof-check{color:var(--rose)}
+.live-counter{animation:fadeUp .7s 1.35s ease both;opacity:0;margin-top:2.2rem;
+  display:inline-flex;align-items:center;gap:.9rem;
+  background:linear-gradient(135deg,rgba(212,132,154,.07),rgba(196,149,106,.05));
+  border:1px solid rgba(212,132,154,.18);border-radius:16px;padding:.8rem 1.2rem;
+  box-shadow:0 0 40px rgba(212,132,154,.06),inset 0 1px 0 rgba(255,255,255,.05)}
+.lc-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex-shrink:0;
+  animation:ringPulse 2s ease-out infinite;box-shadow:0 0 0 0 rgba(74,222,128,.7)}
+.lc-text{font-size:.72rem;color:var(--text-3);letter-spacing:.04em}
+.lc-num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;font-style:italic;
+  transition:all .3s;min-width:2ch;text-align:right;
+  background:linear-gradient(110deg,var(--rose2),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── BUTTONS ── */
+.btn-primary{display:inline-flex;align-items:center;gap:.55rem;
+  background:linear-gradient(110deg,var(--rose) 0%,#C06888 50%,var(--rose) 100%);
+  background-size:200% auto;color:#08030A;padding:1.05rem 2.35rem;border-radius:100px;
+  font-size:.92rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;position:relative;overflow:hidden;transition:transform .12s;
+  animation:btnGlow 4s ease-in-out infinite;box-shadow:0 6px 30px rgba(212,132,154,.42)}
+.btn-primary::after{content:'';position:absolute;top:0;left:-80px;width:55px;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-15deg);animation:beam 2.8s ease-in-out infinite}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;background:transparent;
+  color:var(--text-2);padding:1.05rem 1.9rem;border-radius:100px;font-size:.92rem;
+  text-decoration:none;border:1px solid var(--border2);font-family:inherit;cursor:pointer;
+  transition:all .25s}
+.btn-ghost:hover{border-color:var(--rose-g);color:var(--text);background:var(--rose-d);
+  transform:translateY(-2px);box-shadow:0 0 30px rgba(212,132,154,.1)}
+
+/* ── CALL CARD ── */
+.hero-ui-wrap{animation:cardPop 1.1s .55s cubic-bezier(.16,1,.3,1) both;opacity:0}
+.call-float{animation:float 10s ease-in-out infinite}
+.call-outer{position:relative;border-radius:26px;padding:1px;
+  background:conic-gradient(from var(--angle),rgba(212,132,154,.9),rgba(196,149,106,.6) 45deg,rgba(212,132,154,.12) 90deg,transparent 140deg,rgba(212,132,154,.12) 220deg,rgba(196,149,106,.6) 290deg,rgba(212,132,154,.9) 360deg);
+  animation:borderSpin 5s linear infinite;box-shadow:0 0 80px rgba(212,132,154,.2),0 48px 110px rgba(0,0,0,.9)}
+.call-card{background:rgba(14,7,11,.98);border-radius:25px;overflow:hidden;-webkit-backdrop-filter:blur(50px);backdrop-filter:blur(50px)}
+.card-scanline{position:absolute;top:-2px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 5%,rgba(212,132,154,.7) 30%,rgba(196,149,106,.5) 50%,rgba(212,132,154,.7) 70%,transparent 95%);
+  animation:scanline 3.8s linear infinite;pointer-events:none;z-index:10}
+.call-bar{display:flex;align-items:center;gap:.35rem;padding:.9rem 1.1rem;
+  background:rgba(18,8,14,.97);border-bottom:1px solid rgba(212,132,154,.1)}
+.cdot{width:8px;height:8px;border-radius:50%}
+.call-bar-label{margin-left:auto;font-size:.57rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.call-bar-live{display:flex;align-items:center;gap:.3rem;margin-left:.5rem;font-size:.57rem;color:var(--text-3)}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--rose);animation:blink 1.4s ease-in-out infinite;box-shadow:0 0 8px var(--roseglow)}
+.call-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(212,132,154,.1)}
+.call-tab{padding:.72rem .3rem;text-align:center;font-size:.57rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);position:relative;transition:color .4s}
+.call-tab.active{background:linear-gradient(110deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.call-tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--rose),var(--gold));box-shadow:0 0 10px var(--roseglow)}
+.call-body{padding:1.3rem}
+.call-who{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem}
+.call-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(212,132,154,.12),rgba(196,149,106,.1));
+  border:1px solid rgba(212,132,154,.3);display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;color:var(--rose);transition:all .4s}
+.call-avatar.ringing{animation:ringPulse 1.4s ease-out infinite;box-shadow:0 0 22px rgba(212,132,154,.35)}
+.call-name-h{font-size:.86rem;font-weight:600;line-height:1.2;
+  background:linear-gradient(110deg,var(--text),var(--rose2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.call-role{font-size:.64rem;color:var(--text-3)}
+.call-badge{margin-left:auto;font-size:.59rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);
+  background:var(--rose-d);border:1px solid var(--rose-b);padding:.26rem .65rem;border-radius:100px;transition:all .35s;white-space:nowrap}
+.call-line-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.call-timer{font-size:.74rem;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums;font-family:'Playfair Display',serif;font-style:italic}
+.waveform{display:flex;align-items:center;gap:2px;height:24px}
+.wave-bar{width:3px;border-radius:2px;opacity:.85;animation:wave .9s ease-in-out infinite}
+.wave-bar:nth-child(odd){background:var(--rose)}.wave-bar:nth-child(even){background:var(--gold)}
+.wave-bar:nth-child(2){animation-delay:.11s}.wave-bar:nth-child(3){animation-delay:.21s}
+.wave-bar:nth-child(4){animation-delay:.05s}.wave-bar:nth-child(5){animation-delay:.15s}
+.wave-bar:nth-child(6){animation-delay:.27s}.wave-bar:nth-child(7){animation-delay:.09s}
+.waveform.quiet .wave-bar{animation-duration:3.5s;opacity:.14}
+.call-line-label{padding:.65rem .9rem;border-radius:10px;
+  background:linear-gradient(135deg,rgba(18,8,14,.9),rgba(22,10,18,.8));
+  border:1px solid rgba(212,132,154,.1);font-size:.7rem;color:var(--text-2);
+  margin-bottom:.9rem;text-align:center;transition:all .45s}
+.booking-head{font-size:.57rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:.6rem}
+.booking-slot{display:flex;align-items:center;gap:.6rem;padding:.56rem .8rem;border-radius:10px;
+  background:rgba(18,8,14,.8);border:1px solid rgba(58,30,48,.5);margin-bottom:.32rem;font-size:.71rem;transition:all .45s}
+.booking-slot.hl{border-color:rgba(212,132,154,.28);background:linear-gradient(135deg,rgba(212,132,154,.08),rgba(196,149,106,.04));box-shadow:0 0 20px rgba(212,132,154,.07)}
+.slot-time{font-weight:700;color:var(--text);min-width:52px;font-variant-numeric:tabular-nums;font-family:'Playfair Display',serif;font-style:italic}
+.slot-svc{color:var(--text-2);flex:1}
+.slot-tag{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .52rem;border-radius:100px;transition:all .4s}
+.tag-open{color:var(--text-3)}.tag-held{color:var(--rose);background:var(--rose-d);border:1px solid var(--rose-b)}
+.tag-booked{color:#86efac;background:rgba(134,239,172,.08);border:1px solid rgba(134,239,172,.28)}
+.call-note{margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(58,30,48,.5);
+  font-size:.66rem;color:var(--text-3);font-style:italic;line-height:1.5;min-height:1.6em;font-family:'Playfair Display',serif}
+
+/* ── TOASTS ── */
+#toasts{position:fixed;bottom:1.6rem;right:1.6rem;z-index:600;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
+.toast{background:rgba(18,8,14,.98);border:1px solid rgba(212,132,154,.22);border-radius:16px;
+  padding:.85rem 1.05rem;display:flex;align-items:flex-start;gap:.75rem;
+  box-shadow:0 0 50px rgba(212,132,154,.12),0 18px 60px rgba(0,0,0,.75);
+  max-width:270px;position:relative;overflow:hidden;animation:toastIn .45s cubic-bezier(.16,1,.3,1) both}
+.toast.out{animation:toastOut .35s ease both}
+.toast-bar{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold));animation:toastBar linear both}
+.toast-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.toast-title{font-size:.76rem;font-weight:600;color:var(--text);margin-bottom:.1rem}
+.toast-sub{font-size:.65rem;color:var(--text-3)}
+
+/* ── TICKER ── */
+#ticker{background:rgba(11,6,8,.95);border-top:1px solid rgba(212,132,154,.1);border-bottom:1px solid rgba(212,132,154,.1);padding:.68rem 0;overflow:hidden;position:relative;z-index:1}
+#ticker::before,#ticker::after{content:'';position:absolute;top:0;bottom:0;width:130px;z-index:1;pointer-events:none}
+#ticker::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+#ticker::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker 22s linear infinite}
+.ticker-item{display:flex;align-items:center;gap:.55rem;padding:0 3rem;font-size:.74rem;color:var(--text-3);white-space:nowrap;border-right:1px solid rgba(212,132,154,.1)}
+.ticker-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--rose),var(--gold));box-shadow:0 0 6px rgba(212,132,154,.7)}
+.ticker-item em{font-style:normal;background:linear-gradient(110deg,var(--rose2),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:600}
+
+/* ── SECTIONS ── */
+#trust{padding:1.5rem 5%;border-bottom:1px solid rgba(212,132,154,.1);background:var(--bg2);z-index:1;position:relative}
+.trust-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.trust-label{font-size:.63rem;font-weight:400;color:var(--text-3);letter-spacing:.2em;text-transform:uppercase;flex-shrink:0}
+.trust-pills{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.trust-pill{display:inline-flex;align-items:center;gap:.38rem;font-size:.68rem;color:var(--text-2);background:rgba(212,132,154,.05);border:1px solid rgba(212,132,154,.12);padding:.32rem .85rem;border-radius:100px;transition:all .25s;cursor:default}
+.trust-pill:hover{border-color:var(--rose-b);color:var(--rose2)}
+section{padding:8rem 5%;position:relative;z-index:1}
+.inner{max-width:1100px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:.62rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin-bottom:.6rem;text-shadow:0 0 16px rgba(212,132,154,.4);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .7s ease,transform .7s ease}
+.eyebrow.in{opacity:1;transform:none;animation:eyebrowFade .9s ease both}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,4.4vw,3.7rem);font-weight:800;font-style:italic;line-height:1.07;letter-spacing:-.015em;text-wrap:balance;margin-bottom:.9rem}
+h2 strong{font-style:normal;font-weight:800;color:var(--cream);opacity:.92}
+h2 em{font-style:italic;background:linear-gradient(110deg,var(--rose2),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lead{font-size:1rem;color:var(--text-3);max-width:520px;line-height:2;margin-bottom:3.5rem}
+
+/* ── STATS ── */
+#stats{padding:0;border-bottom:1px solid rgba(212,132,154,.1)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(max-width:580px){.stats-row{grid-template-columns:1fr}}
+.stat{padding:4rem 3rem;border-right:1px solid rgba(212,132,154,.1);cursor:default;transition:background .4s;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(212,132,154,.3),rgba(196,149,106,.3),transparent);opacity:0;transition:opacity .4s}
+.stat:last-child{border-right:none}
+.stat:hover{background:var(--surface)}.stat:hover::before{opacity:1}
+.stat-n{font-family:'Playfair Display',serif;font-size:5.8rem;font-weight:800;font-style:italic;line-height:.95;letter-spacing:-.03em;margin-bottom:.6rem;font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,var(--rose2) 0%,var(--rose) 40%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 24px rgba(212,132,154,.38))}
+.stat-h{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;font-style:italic;margin-bottom:.4rem;color:var(--cream)}
+.stat-p{font-size:.8rem;color:var(--text-3);line-height:1.85}
+
+/* ── HOW ── */
+#how{background:var(--bg2);border-bottom:1px solid rgba(212,132,154,.1)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.how-grid{grid-template-columns:1fr}}
+.how-item{padding:3rem 2.4rem;border-right:1px solid rgba(212,132,154,.1);position:relative;overflow:hidden;transition:background .4s,transform .45s}
+.how-item:last-child{border-right:none}
+.how-item:hover{background:rgba(30,16,25,.6);transform:translateY(-10px)}
+.how-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:800;font-style:italic;background:linear-gradient(135deg,rgba(212,132,154,.3),rgba(196,149,106,.2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;line-height:1}
+.how-item h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;font-style:italic;line-height:1.2;margin-bottom:.65rem;color:var(--cream)}
+.how-item p{font-size:.83rem;color:var(--text-3);line-height:1.9}
+
+/* ── ARIA DEMO ── */
+#demo{background:var(--bg);border-bottom:1px solid rgba(212,132,154,.1)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:800px){.demo-grid{grid-template-columns:1fr}}
+.demo-phone{background:rgba(14,7,11,.95);border:1px solid rgba(212,132,154,.18);border-radius:24px;overflow:hidden;box-shadow:0 0 80px rgba(212,132,154,.1),0 40px 100px rgba(0,0,0,.8)}
+.demo-phone-bar{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.2rem;background:rgba(18,8,14,.9);border-bottom:1px solid rgba(212,132,154,.1)}
+.demo-phone-title{font-size:.72rem;font-weight:600;letter-spacing:.08em;background:linear-gradient(90deg,var(--rose2),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.demo-status{display:flex;align-items:center;gap:.35rem;font-size:.6rem;color:var(--rose)}
+.demo-chat{padding:1.4rem;display:flex;flex-direction:column;gap:.85rem;min-height:340px}
+.msg{max-width:82%;animation:chatIn .4s cubic-bezier(.16,1,.3,1) both}
+.msg-them{align-self:flex-start}
+.msg-us{align-self:flex-end}
+.bubble{padding:.7rem 1rem;border-radius:18px;font-size:.8rem;line-height:1.6}
+.bubble-them{background:rgba(30,16,25,.9);border:1px solid rgba(212,132,154,.14);color:var(--text-2);border-bottom-left-radius:4px}
+.bubble-us{background:linear-gradient(135deg,rgba(212,132,154,.2),rgba(196,149,106,.12));border:1px solid rgba(212,132,154,.3);color:var(--text);border-bottom-right-radius:4px}
+.msg-label{font-size:.6rem;color:var(--text-3);margin-bottom:.3rem;padding:0 .2rem}
+.typing-ind{display:flex;gap:4px;align-items:center;padding:.6rem .9rem}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--rose);animation:wave .9s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:.2s;background:var(--gold)}.typing-dot:nth-child(3){animation-delay:.4s}
+
+/* ── COMPARE ── */
+#compare{border-bottom:1px solid rgba(212,132,154,.1)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:660px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{border-radius:20px;padding:2.2rem;transition:transform .45s}
+.compare-card.bad{background:var(--surface);border:1px solid rgba(212,132,154,.08)}
+.compare-card.bad:hover{transform:translateY(-5px)}
+.cg-wrap{position:relative;border-radius:20px;padding:1px;
+  background:conic-gradient(from var(--angle),rgba(212,132,154,.8),rgba(196,149,106,.6) 45deg,rgba(212,132,154,.1) 90deg,transparent 140deg,rgba(212,132,154,.1) 220deg,rgba(196,149,106,.6) 290deg,rgba(212,132,154,.8) 360deg);
+  animation:borderSpin 6s linear infinite;transition:transform .45s;box-shadow:0 0 60px rgba(212,132,154,.12)}
+.cg-wrap:hover{transform:translateY(-5px)}
+.cg-inner{background:var(--surface);border-radius:19px;padding:2.2rem}
+.compare-head{font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.4rem;display:flex;align-items:center;gap:.55rem}
+.head-bad{color:var(--text-3)}.head-good{background:linear-gradient(110deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdot{width:7px;height:7px;border-radius:50%}.hdot-bad{background:var(--text-3)}.hdot-good{background:linear-gradient(135deg,var(--rose),var(--gold));box-shadow:0 0 10px rgba(212,132,154,.8)}
+.log-row{display:flex;gap:1rem;align-items:baseline;padding:.58rem 0;border-bottom:1px solid rgba(58,30,48,.35);font-size:.76rem}
+.log-row:last-child{border-bottom:none}
+.log-t{color:var(--text-3);flex-shrink:0;min-width:56px;font-variant-numeric:tabular-nums;font-family:'Playfair Display',serif;font-style:italic}
+.log-e-bad{color:var(--text-2)}.log-e-good{color:var(--text)}
+.log-lbl{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-left:auto;flex-shrink:0;background:var(--rose-d);border:1px solid var(--rose-b);padding:.2rem .55rem;border-radius:100px}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--bg2);border-bottom:1px solid rgba(212,132,154,.1)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:740px){.testi-grid{grid-template-columns:1fr}}
+.testi{background:var(--surface);border:1px solid rgba(212,132,154,.1);border-radius:20px;padding:2.2rem;display:flex;flex-direction:column;gap:1.5rem;transition:all .45s;position:relative;overflow:hidden}
+.testi::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,132,154,.4),rgba(196,149,106,.3),transparent);opacity:0;transition:opacity .4s}
+.testi:hover{border-color:rgba(212,132,154,.25);transform:translateY(-9px);box-shadow:0 32px 80px rgba(0,0,0,.55),0 0 50px rgba(212,132,154,.07)}
+.testi:hover::after{opacity:1}
+.stars{display:flex;gap:2px}
+.star{font-size:.9rem;background:linear-gradient(110deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.testi-q{font-size:.88rem;color:var(--text-2);line-height:1.95;flex:1}
+.open-q{font-family:'Playfair Display',serif;font-size:2.2rem;line-height:.6;display:block;margin-bottom:.4rem;background:linear-gradient(110deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.testi-author{display:flex;align-items:center;gap:.85rem}
+.testi-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,rgba(212,132,154,.12),rgba(196,149,106,.1));border:1px solid rgba(212,132,154,.3);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--rose)}
+.testi-name{font-size:.83rem;font-weight:600;font-family:'Playfair Display',serif}
+.testi-spa{font-size:.7rem;color:var(--text-3)}
+
+/* ── INTEGRATIONS ── */
+#integrations{border-bottom:1px solid rgba(212,132,154,.1)}
+.int-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:680px){.int-grid{grid-template-columns:repeat(2,1fr)}}
+.int-card{background:var(--surface);border:1px solid rgba(212,132,154,.1);border-radius:18px;padding:1.5rem;display:flex;align-items:center;gap:.9rem;transition:all .35s;cursor:default;position:relative;overflow:hidden}
+.int-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,132,154,.4),rgba(196,149,106,.3),transparent);opacity:0;transition:opacity .35s}
+.int-card:hover{border-color:rgba(212,132,154,.28);transform:translateY(-6px);background:rgba(30,16,25,.7);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 30px rgba(212,132,154,.07)}
+.int-card:hover::before{opacity:1}
+.int-icon{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:linear-gradient(135deg,rgba(212,132,154,.1),rgba(196,149,106,.08));border:1px solid rgba(212,132,154,.15)}
+.int-name{font-size:.82rem;font-weight:600;font-family:'Playfair Display',serif}
+.int-desc{font-size:.7rem;color:var(--text-3);margin-top:.1rem}
+
+/* ── PRICING ── */
+#pricing{background:var(--bg2);border-bottom:1px solid rgba(212,132,154,.1)}
+.price-toggle-wrap{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:3rem}
+.ptog-label{font-size:.8rem;color:var(--text-3);cursor:pointer;transition:color .2s}
+.ptog-label.active{color:var(--rose)}
+.ptog-track{width:56px;height:28px;border-radius:100px;background:rgba(212,132,154,.12);border:1px solid rgba(212,132,154,.25);position:relative;cursor:pointer;transition:background .3s}
+.ptog-track.annual{background:rgba(212,132,154,.22)}
+.ptog-thumb{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));position:absolute;top:3px;left:3px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 10px rgba(212,132,154,.6)}
+.ptog-track.annual .ptog-thumb{transform:translateX(28px)}
+.price-save{display:inline-block;font-size:.68rem;font-weight:600;color:#86efac;background:rgba(134,239,172,.1);border:1px solid rgba(134,239,172,.25);padding:.25rem .7rem;border-radius:100px;opacity:0;transform:scale(.8);transition:all .35s}
+.price-save.show{opacity:1;transform:none}
+.price-wrap{max-width:500px;margin:0 auto}
+.price-card{border-radius:28px;padding:1px;position:relative;
+  background:conic-gradient(from var(--angle),rgba(212,132,154,.95),rgba(196,149,106,.75) 40deg,rgba(212,132,154,.12) 90deg,transparent 140deg,rgba(212,132,154,.12) 220deg,rgba(196,149,106,.75) 310deg,rgba(212,132,154,.95) 360deg);
+  animation:borderSpin 5s linear infinite}
+.price-inner-wrap{background:var(--bg);border-radius:27px;padding:3.2rem;position:relative;overflow:hidden}
+.price-inner-wrap::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(212,132,154,.07),transparent 65%);pointer-events:none}
+.price-content{position:relative;z-index:1}
+.price-pill{display:inline-block;background:linear-gradient(110deg,rgba(212,132,154,.1),rgba(196,149,106,.08));border:1px solid rgba(212,132,154,.28);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.32rem .9rem;border-radius:100px;margin-bottom:1.5rem;color:var(--rose)}
+.price-name{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;font-style:italic;margin-bottom:.45rem;background:linear-gradient(110deg,var(--cream),var(--rose2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.price-desc{font-size:.86rem;color:var(--text-3);margin-bottom:2rem;line-height:1.85}
+.price-amount{display:flex;align-items:baseline;gap:.1rem;margin-bottom:.35rem}
+.price-cur{font-size:1.8rem;font-weight:400;color:var(--text-2);margin-top:.7rem;align-self:flex-start;font-family:'Playfair Display',serif}
+.price-num{font-family:'Playfair Display',serif;font-size:6rem;font-weight:800;font-style:italic;line-height:1;letter-spacing:-.04em;background:linear-gradient(135deg,var(--rose2) 0%,var(--rose) 45%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 24px rgba(212,132,154,.3));transition:all .4s}
+.price-per{font-size:.9rem;color:var(--text-3)}
+.price-note{font-size:.73rem;color:var(--text-3);margin-bottom:2.5rem}
+.features{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin-bottom:2.3rem}
+.features li{display:flex;align-items:flex-start;gap:.75rem;font-size:.85rem;color:var(--text-2)}
+.fc{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:2px;background:linear-gradient(135deg,rgba(212,132,154,.12),rgba(196,149,106,.1));border:1px solid rgba(212,132,154,.28);display:flex;align-items:center;justify-content:center}
+.guarantee{margin-top:1.2rem;padding:.9rem 1.1rem;background:linear-gradient(135deg,rgba(212,132,154,.04),rgba(196,149,106,.03));border:1px solid rgba(212,132,154,.12);border-radius:10px;font-size:.74rem;color:var(--text-3);text-align:center;line-height:1.7}
+
+/* ── FAQ ── */
+#faq{border-bottom:1px solid rgba(212,132,154,.1)}
+.faq-list{display:flex;flex-direction:column;gap:.75rem;max-width:720px}
+.faq-item{background:var(--surface);border:1px solid rgba(212,132,154,.1);border-radius:16px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.faq-item.open{border-color:rgba(212,132,154,.28);box-shadow:0 0 40px rgba(212,132,154,.07)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.6rem;cursor:pointer;font-size:.95rem;font-weight:500;color:var(--text);gap:1rem;font-family:'Playfair Display',serif;font-style:italic}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:rgba(212,132,154,.08);border:1px solid rgba(212,132,154,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem;color:var(--rose);transition:transform .35s,background .25s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:rgba(212,132,154,.15)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),padding .35s}
+.faq-a-inner{padding:0 1.6rem 1.3rem;font-size:.88rem;color:var(--text-3);line-height:1.9;animation:faqSlide .3s ease both}
+
+/* ── CTA ── */
+#cta{border-bottom:1px solid rgba(212,132,154,.1)}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+@media(max-width:740px){.cta-grid{grid-template-columns:1fr;gap:3rem}}
+.cta-left-p{font-size:.96rem;color:var(--text-3);line-height:2;margin-bottom:1.8rem}
+.promises{display:flex;flex-direction:column;gap:.65rem}
+.promise{display:flex;align-items:center;gap:.7rem;font-size:.83rem;color:var(--text-3)}
+.pdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--rose),var(--gold));box-shadow:0 0 8px rgba(212,132,154,.6)}
+form{display:flex;flex-direction:column;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:.35rem}
+label{font-size:.63rem;font-weight:400;color:var(--text-3);letter-spacing:.18em;text-transform:uppercase}
+input{background:var(--surface);border:1px solid rgba(212,132,154,.14);color:var(--text);padding:.95rem 1.1rem;border-radius:12px;font-size:.88rem;font-family:inherit;outline:none;width:100%;transition:all .25s}
+input:focus{border-color:var(--rose);background:rgba(30,16,25,.8);box-shadow:0 0 0 3px rgba(212,132,154,.1)}
+input::placeholder{color:var(--text-3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:440px){.form-row{grid-template-columns:1fr}}
+.btn-submit{width:100%;justify-content:center;border-radius:12px;margin-top:.3rem}
+.success{display:none;text-align:center;padding:2.8rem 2rem;background:linear-gradient(135deg,rgba(212,132,154,.07),rgba(196,149,106,.05));border:1px solid rgba(212,132,154,.22);border-radius:18px}
+.success h3{font-family:'Playfair Display',serif;color:var(--rose);font-size:1.7rem;font-style:italic;margin-bottom:.6rem}
+.success p{color:var(--text-3);font-size:.88rem;line-height:1.8}
+
+/* ── FOOTER ── */
+footer{padding:3.5rem 5% 2.5rem;border-top:1px solid rgba(212,132,154,.1)}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:680px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}}
+.footer-brand .footer-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;font-style:italic;text-decoration:none;display:block;margin-bottom:.9rem;background:linear-gradient(110deg,var(--rose2),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-brand p{font-size:.78rem;color:var(--text-3);line-height:1.85;max-width:240px}
+.footer-col-title{font-size:.6rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:1.1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{font-size:.8rem;color:var(--text-3);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--rose)}
+.footer-bottom{max-width:1100px;margin:0 auto;padding-top:2rem;border-top:1px solid rgba(212,132,154,.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.72rem;color:var(--text-3)}
+.footer-legal{display:flex;gap:1.6rem}
+.footer-legal a{font-size:.72rem;color:var(--text-3);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:var(--rose)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(38px);filter:blur(8px);transition:opacity 1s ease,transform 1s ease,filter 1s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+.reveal-l{opacity:0;transform:translateX(-44px);filter:blur(8px);transition:opacity 1s ease,transform 1s ease,filter 1s ease}
+.reveal-l.in{opacity:1;transform:none;filter:none}
+.reveal-r{opacity:0;transform:translateX(44px);filter:blur(8px);transition:opacity 1s ease,transform 1s ease,filter 1s ease}
+.reveal-r.in{opacity:1;transform:none;filter:none}
+.reveal-s{opacity:0;transform:scale(.91);filter:blur(8px);transition:opacity .95s ease,transform .95s ease,filter .95s ease}
+.reveal-s.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.2s}.d3{transition-delay:.34s}.d4{transition-delay:.48s}.d5{transition-delay:.62s}
+
+/* ── MODALS ── */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;padding:1.5rem;background:rgba(5,2,5,.94);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+.modal-backdrop.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid rgba(212,132,154,.22);border-radius:24px;padding:2.8rem;max-width:520px;width:100%;position:relative;animation:cardPop .4s cubic-bezier(.16,1,.3,1) both;box-shadow:0 0 100px rgba(212,132,154,.12),0 48px 120px rgba(0,0,0,.85)}
+.modal-x{position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;color:var(--text-3);font-size:1.5rem;cursor:pointer;line-height:1;padding:.2rem .45rem;border-radius:6px;transition:color .2s,background .2s;font-family:inherit}
+.modal-x:hover{color:var(--text);background:var(--surface2)}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;font-style:italic;margin-bottom:.5rem;background:linear-gradient(110deg,var(--cream),var(--rose2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.modal-intro{font-size:.9rem;color:var(--text-3);line-height:1.88;margin-bottom:1.9rem}
+.modal-success{display:none;text-align:center;padding:1rem 0 0}
+.modal-success h3{font-style:italic;margin-bottom:.5rem}
+.modal-success p{font-size:.88rem;color:var(--text-3);line-height:1.8}
+.signin-box{background:var(--surface);border:1px solid rgba(212,132,154,.22);border-radius:24px;padding:2.8rem;max-width:400px;width:100%;position:relative;animation:cardPop .4s cubic-bezier(.16,1,.3,1) both;box-shadow:0 0 100px rgba(212,132,154,.12),0 48px 120px rgba(0,0,0,.85)}
+.signin-box h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;font-style:italic;margin-bottom:.4rem;background:linear-gradient(110deg,var(--cream),var(--rose2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.signin-intro{font-size:.87rem;color:var(--text-3);margin-bottom:1.9rem}
+.signin-divider{display:flex;align-items:center;gap:.8rem;margin:.8rem 0;font-size:.72rem;color:var(--text-3)}
+.signin-divider::before,.signin-divider::after{content:'';flex:1;height:1px;background:rgba(212,132,154,.14)}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:.65rem;width:100%;padding:.9rem;border-radius:12px;border:1px solid rgba(212,132,154,.18);background:var(--surface2);font-size:.88rem;color:var(--text-2);cursor:pointer;font-family:inherit;transition:all .25s}
+.google-btn:hover{border-color:rgba(212,132,154,.35);color:var(--text)}
+
+/* ── PHILOSOPHY STRIP ── */
+#philosophy{padding:2.2rem 5%;background:linear-gradient(135deg,rgba(212,132,154,.05),rgba(196,149,106,.04));border-top:1px solid rgba(212,132,154,.12);border-bottom:1px solid rgba(212,132,154,.12)}
+.phil-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.phil-item{display:flex;align-items:center;gap:.7rem}
+.phil-icon{color:var(--rose);font-size:.7rem;opacity:.7;flex-shrink:0;text-shadow:0 0 12px rgba(212,132,154,.8);animation:philPulse 3s ease-in-out infinite}
+.phil-item:nth-child(3) .phil-icon{animation-delay:.75s}
+.phil-item:nth-child(5) .phil-icon{animation-delay:1.5s}
+.phil-item:nth-child(7) .phil-icon{animation-delay:2.25s}
+.phil-text{font-family:'Playfair Display',serif;font-size:.88rem;font-style:italic;color:var(--text-2);letter-spacing:.01em}
+.phil-sep{width:1px;height:24px;background:linear-gradient(to bottom,transparent,rgba(212,132,154,.3),transparent);flex-shrink:0}
+@media(max-width:700px){.phil-sep{display:none}}
+
+/* ── RITUAL SECTION ── */
+.ritual-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+@media(max-width:860px){.ritual-grid{grid-template-columns:1fr}}
+.ritual-left{padding-top:.5rem}
+.ritual-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.ritual-cards{grid-template-columns:1fr}}
+.ritual-card{background:var(--surface);border:1px solid rgba(212,132,154,.1);border-radius:18px;padding:1.6rem;display:flex;gap:1rem;transition:all .4s;position:relative;overflow:hidden}
+.ritual-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,132,154,.5),rgba(196,149,106,.3),transparent);opacity:0;transition:opacity .4s}
+.ritual-card:hover{transform:translateY(-6px);border-color:rgba(212,132,154,.3);box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 50px rgba(212,132,154,.12),inset 0 0 30px rgba(212,132,154,.03)}
+.ritual-card:hover .rc-icon{transform:scale(1.25) rotate(12deg);display:inline-block;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.ritual-card:hover::after{opacity:1}
+.rc-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.rc-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;font-style:italic;margin-bottom:.4rem;color:var(--cream)}
+.rc-text{font-size:.78rem;color:var(--text-3);line-height:1.85}
+
+/* ── EDITORIAL TYPOGRAPHY ── */
+.serif-caption{font-family:var(--serif);font-size:1.1rem;font-style:italic;font-weight:300;color:var(--text-2);letter-spacing:.06em;line-height:1.5}
+.treatment-label{font-family:var(--serif);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--text-3);font-style:italic}
+h2.editorial{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4.8rem);font-weight:300;font-style:italic;letter-spacing:-.01em;line-height:1.05}
+
+/* ── SECTION HAIRLINE ── */
+.hairline{width:100%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(212,132,154,.2) 25%,rgba(196,149,106,.28) 50%,rgba(212,132,154,.2) 75%,transparent 100%);margin:0}
+.hairline-sm{width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,132,154,.5),transparent);margin:.8rem auto}
+
+/* ── BOTANICAL WATERMARK ── */
+.botanical{position:absolute;pointer-events:none;opacity:.045;z-index:0}
+.botanical svg{width:100%;height:100%}
+
+/* ── OUTCOMES SECTION ── */
+#outcomes{border-bottom:1px solid rgba(212,132,154,.1);background:linear-gradient(180deg,var(--bg2) 0%,rgba(22,10,18,.6) 100%);position:relative;overflow:hidden}
+#outcomes::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg at 50% 50%,rgba(212,132,154,.04),rgba(196,149,106,.06),rgba(212,132,154,.04),transparent,rgba(212,132,154,.04));animation:gradientShift 12s ease infinite;pointer-events:none;z-index:0}
+.outcomes-grid{position:relative;z-index:1}
+.outcomes-eyebrow{text-align:center;margin-bottom:.5rem}
+.outcomes-intro{text-align:center;font-family:var(--serif);font-size:1.35rem;font-style:italic;font-weight:300;color:var(--text-2);max-width:560px;margin:0 auto 3.5rem;line-height:1.7}
+.outcomes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(212,132,154,.1);border:1px solid rgba(212,132,154,.1);border-radius:20px;overflow:hidden}
+@media(max-width:680px){.outcomes-grid{grid-template-columns:repeat(2,1fr)}}
+.outcome-tile{background:var(--surface);padding:2.8rem 2rem;text-align:center;transition:background .4s;position:relative;overflow:hidden}
+.outcome-tile::before{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,rgba(212,132,154,.4),rgba(196,149,106,.4),transparent);opacity:0;transition:opacity .4s}
+.outcome-tile:hover{background:rgba(30,16,25,.9)}.outcome-tile:hover::before{opacity:1}
+.ot-n{font-family:var(--serif);font-size:3.8rem;font-weight:300;font-style:italic;letter-spacing:-.02em;background:linear-gradient(135deg,var(--rose2),var(--rose),var(--gold2));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.5rem;filter:drop-shadow(0 0 20px rgba(212,132,154,.3));animation:tileShimmer 5s linear infinite}
+.ot-h{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:.35rem}
+.ot-sub{font-family:var(--serif);font-size:.82rem;font-style:italic;color:var(--text-3);line-height:1.55}
+
+/* ── PRACTICE SECTION ── */
+#practice{border-bottom:1px solid rgba(212,132,154,.1)}
+.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:800px){.practice-grid{grid-template-columns:1fr}}
+.practice-visual{position:relative}
+.practice-card-stack{position:relative;height:420px}
+.pcard{position:absolute;background:var(--surface);border-radius:20px;padding:2rem;border:1px solid rgba(212,132,154,.14);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pcard-1{width:300px;left:0;top:0;transform:rotate(-3deg);z-index:1;animation:float 9s ease-in-out infinite}
+.pcard-2{width:300px;right:0;top:60px;transform:rotate(2deg);z-index:2;border-color:rgba(212,132,154,.28);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 50px rgba(212,132,154,.1);animation:float 11s ease-in-out 1.5s infinite}
+.pcard-label{font-size:.55rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:1rem}
+.pcard-service{font-family:var(--serif);font-size:1.4rem;font-style:italic;font-weight:400;color:var(--cream);margin-bottom:.3rem}
+.pcard-detail{font-size:.72rem;color:var(--text-3);margin-bottom:1.2rem}
+.pcard-row{display:flex;align-items:center;gap:.5rem;font-size:.7rem;padding:.5rem .7rem;background:rgba(212,132,154,.05);border:1px solid rgba(212,132,154,.12);border-radius:8px;margin-bottom:.4rem}
+.pcard-row-icon{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));flex-shrink:0;box-shadow:0 0 6px rgba(212,132,154,.7)}
+.pcard-status{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.22rem .6rem;border-radius:100px}
+.ps-held{color:var(--rose);background:var(--rose-d);border:1px solid var(--rose-b)}
+.ps-booked{color:#86efac;background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.25)}
+
+/* ── AS FEATURED IN ── */
+#featured{border-bottom:1px solid rgba(212,132,154,.1);padding:1.8rem 5%;background:var(--bg2)}
+.featured-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2.5rem;flex-wrap:wrap}
+.featured-label{font-family:var(--serif);font-size:.82rem;font-style:italic;color:var(--text-3);flex-shrink:0;letter-spacing:.04em}
+.featured-names{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.featured-name{font-family:'Playfair Display',serif;font-size:.88rem;font-weight:700;color:rgba(197,170,178,.35);letter-spacing:.08em;text-transform:uppercase;transition:color .3s;cursor:default}
+.featured-name:hover{color:rgba(212,132,154,.55)}
+
+/* ── STICKY CTA BAR ── */
+#sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:400;
+  background:rgba(11,6,8,.97);border-top:1px solid rgba(212,132,154,.22);
+  padding:.9rem 5%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  -webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);
+  transform:translateY(100%);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s}
+#sticky-bar.visible{transform:translateY(0);opacity:1;animation:stickyIn .5s cubic-bezier(.16,1,.3,1)}
+.sticky-copy{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--text-2)}
+.sticky-copy strong{color:var(--rose2);font-style:normal;font-weight:700}
+.sticky-right{display:flex;align-items:center;gap:1rem}
+.sticky-close{background:none;border:none;color:var(--text-3);font-size:1.2rem;cursor:pointer;line-height:1;padding:.2rem .4rem;transition:color .2s}
+.sticky-close:hover{color:var(--text)}
+
+/* ── URGENCY STRIP ── */
+#urgency{background:linear-gradient(90deg,rgba(212,132,154,.08),rgba(196,149,106,.06),rgba(212,132,154,.08));border-bottom:1px solid rgba(212,132,154,.14);padding:.7rem 5%;text-align:center}
+.urgency-inner{font-size:.76rem;color:var(--text-2);display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap}
+.urgency-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0;box-shadow:0 0 8px rgba(74,222,128,.8);animation:ringPulse 2s ease-out infinite}
+.urgency-hl{font-family:'Playfair Display',serif;font-style:italic;color:var(--rose2)}
+
+/* ── ROTATING WORD ── */
+.rotate-word-wrap{display:inline-block;vertical-align:baseline}
+.rw{display:inline-block;white-space:nowrap;
+  background:linear-gradient(118deg,#E8A0B4 0%,#F5D0DC 32%,#DEB4C8 55%,#C4956A 78%,#E8A0B4 100%);
+  background-size:260% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-style:italic;
+  transition:opacity .28s ease,transform .28s ease;
+  animation:shimmer 4s linear infinite}
+.rw.rw-hidden{opacity:0;transform:translateY(10px) scale(.97);pointer-events:none}
+
+/* ── RADAR RING ── */
+.radar-ring{position:absolute;top:50%;left:50%;width:100%;height:100%;border-radius:50%;
+  border:1px solid rgba(212,132,154,.7);pointer-events:none;z-index:0;
+  animation:radarRing 2.8s cubic-bezier(.2,.6,.4,1) infinite}
+
+/* ── FLOAT NOTE ── */
+.float-note{position:absolute;z-index:5;pointer-events:none;
+  background:rgba(14,7,11,.96);border:1px solid rgba(212,132,154,.4);
+  border-radius:14px;padding:.48rem .9rem;display:flex;align-items:center;gap:.6rem;
+  font-size:.68rem;font-weight:600;color:var(--text);white-space:nowrap;
+  box-shadow:0 8px 30px rgba(212,132,154,.18),0 0 0 1px rgba(212,132,154,.08);
+  animation:floatNote 2.8s ease-out forwards}
+.float-note-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--rose),var(--gold));box-shadow:0 0 8px rgba(212,132,154,.9)}
+
+/* ── NAV ACTIVE ── */
+.nav-link{position:relative}
+.nav-link.nav-active{color:var(--rose2)}
+.nav-link.nav-active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--rose),transparent);
+  animation:navIndicator .3s ease forwards}
+
+/* ── GLINT OVERLAY on h2 ── */
+.h2-glint-wrap{position:relative;display:inline-block;overflow:hidden}
+.h2-glint-wrap::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);
+  pointer-events:none;transform:skewX(-15deg)}
+.h2-glint-wrap.glinted::after{animation:glint .7s ease both}
+
+/* ── DRAW UNDERLINE ── */
+.draw-under{position:relative;display:inline}
+.draw-under::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;
+  background:linear-gradient(90deg,var(--rose),var(--gold));
+  transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.draw-under.drawn::after{width:100%}
+
+/* ── CALC SECTION ── */
+#calculator{background:linear-gradient(135deg,rgba(18,8,14,.95),rgba(26,13,21,.9));border-bottom:1px solid rgba(212,132,154,.1)}
+.calc-wrap{max-width:700px;margin:0 auto;background:var(--surface);border-radius:24px;padding:3rem;
+  border:1px solid rgba(212,132,154,.18);animation:calcGlow 4s ease-in-out infinite;
+  box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.calc-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;font-style:italic;
+  margin-bottom:.4rem;background:linear-gradient(110deg,var(--cream),var(--rose2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.calc-sub{font-size:.88rem;color:var(--text-3);margin-bottom:2rem;line-height:1.8}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+@media(max-width:540px){.calc-row{grid-template-columns:1fr}}
+.calc-field label{display:block;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:.45rem}
+.calc-field input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--rose) var(--pct,50%),rgba(212,132,154,.15) var(--pct,50%))}
+.calc-field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));border:2px solid var(--bg);
+  box-shadow:0 0 12px rgba(212,132,154,.7);cursor:pointer}
+.calc-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;font-weight:700;margin-top:.4rem;
+  background:linear-gradient(110deg,var(--rose2),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.calc-result{background:linear-gradient(135deg,rgba(212,132,154,.08),rgba(196,149,106,.06));
+  border:1px solid rgba(212,132,154,.22);border-radius:16px;padding:1.8rem;text-align:center;margin-top:.5rem}
+.calc-result-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:.4rem}
+.calc-result-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:800;font-style:italic;line-height:1;
+  background:linear-gradient(135deg,var(--rose2),var(--rose),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(212,132,154,.5));transition:all .3s}
+.calc-result-sub{font-size:.78rem;color:var(--text-3);margin-top:.4rem;line-height:1.6}
+
+/* ── 3D TILT ── */
+.tilt{transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease}
+
+/* ── BUTTON RIPPLE ── */
+.ripple-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);pointer-events:none;
+  animation:ripple .6s ease-out forwards}
+
+/* ── UNDERLINE DRAW H2 ── */
+h2.underlined{position:relative}
+h2.underlined em::after{content:'';position:absolute;bottom:-3px;left:0;height:1px;width:0;
+  background:linear-gradient(90deg,var(--rose),var(--gold));transition:width 1s .3s ease}
+h2.underlined.in em::after{width:100%}
+
+/* ── HERO GRID OVERLAY ── */
+#hero-grid-lines{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(212,132,154,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(212,132,154,.045) 1px,transparent 1px);
+  background-size:90px 90px;animation:gridDrift 28s linear infinite;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
+
+/* ── CARD INNER GLOW ── */
+.card-mg{position:absolute;pointer-events:none;width:240px;height:240px;
+  border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(212,132,154,.14) 0%,transparent 60%);
+  opacity:0;transition:opacity .3s;z-index:0;top:50%;left:50%}
+
+
+/* ── STAT NEON ── */
+.stat-n{animation:neonPulse 6s ease-in-out infinite}
+.stat:nth-child(2) .stat-n{animation-delay:2s}
+.stat:nth-child(3) .stat-n{animation-delay:4s}
+
+/* ── CTA SECTION ORBS ── */
+#cta{position:relative;overflow:hidden}
+.cta-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+
+
+/* ── OUTCOME TILE GLOW ── */
+.ot-n{transition:filter .4s}
+
+/* ── SPARKLE STAR ── */
+.star-spark{position:absolute;pointer-events:none;z-index:10;font-size:.55rem;
+  animation:starPop .8s ease-out forwards}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="glow"></div>
+<div id="glow2"></div>
+<div id="toasts"></div>
+
+<!-- MODAL WALKTHROUGH -->
+<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-x" id="modalX">&times;</button>
+    <h3>Book a walkthrough</h3>
+    <p class="modal-intro">20 minutes. You'll hear Velora answer a real call, handle your services, and book into your calendar.</p>
+    <form id="walkthroughForm">
+      <div class="form-row">
+        <div class="fg"><label>Your Name</label><input type="text" name="name" placeholder="Jessica Liu" required></div>
+        <div class="fg"><label>Spa Name</label><input type="text" name="business" placeholder="Glow Med Spa" required></div>
+      </div>
+      <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(555) 000-0000" required></div>
+      <div class="fg"><label>Email</label><input type="email" name="email" placeholder="jessica@glowmedspa.com" required></div>
+      <button type="submit" class="btn-primary btn-submit">Reserve My Spot →</button>
+    </form>
+    <div class="modal-success" id="walkthroughSuccess">
+      <h3>You're on the book.</h3>
+      <p>We'll confirm within one business day.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SIGN IN -->
+<div id="signin-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="signin-box">
+    <button class="modal-x" id="signinX">&times;</button>
+    <h3>Welcome back</h3>
+    <p class="signin-intro">Sign in to your Velora dashboard.</p>
+    <button class="google-btn" id="googleBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M5.3 12A6.7 6.7 0 0 1 12 5.3c1.7 0 3.3.7 4.5 1.8L19.9 3.6A11.8 11.8 0 0 0 12 .3 11.8 11.8 0 0 0 .7 8.9L5.3 12Z"/><path fill="#34A853" d="M12 23.7a11.8 11.8 0 0 0 8.1-3.1l-4-3.1A7 7 0 0 1 5.4 14L.7 17.2A11.8 11.8 0 0 0 12 23.7Z"/><path fill="#4A90D9" d="M23.7 12c0-.8-.1-1.6-.3-2.3H12v4.5h6.6a5.7 5.7 0 0 1-2.5 3.8l4 3.1A11.8 11.8 0 0 0 23.7 12Z"/><path fill="#FBBC05" d="M5.4 14A6.9 6.9 0 0 1 5.3 12c0-.7.1-1.4.3-2.1L.8 6.7A11.8 11.8 0 0 0 .3 12c0 1.9.4 3.6 1.2 5.2L5.4 14Z"/></svg>
+      Continue with Google
+    </button>
+    <div class="signin-divider">or</div>
+    <form id="signinForm" style="gap:.85rem;display:flex;flex-direction:column">
+      <div class="fg"><label>Email</label><input type="email" placeholder="jessica@glowmedspa.com" required></div>
+      <div class="fg"><label>Password</label><input type="password" placeholder="••••••••" required></div>
+      <button type="submit" class="btn-primary btn-submit" style="margin-top:0">Sign in</button>
+    </form>
+    <p style="font-size:.75rem;color:var(--text-3);text-align:center;margin-top:1rem">No account? <a href="#" onclick="closeSignin();openModal();return false" style="color:var(--rose);text-decoration:none">Book a demo first</a></p>
+  </div>
+</div>
+
+<!-- STICKY BAR -->
+<div id="sticky-bar">
+  <div class="sticky-copy">Stop losing <strong>$300 bookings</strong> to voicemail — Velora answers every call.</div>
+  <div class="sticky-right">
+    <button class="btn-primary wt" style="padding:.7rem 1.6rem;font-size:.82rem">Book free demo →</button>
+    <button class="sticky-close" id="stickyClose">&times;</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Velora <span class="nav-logo-sub">for the spa</span></a>
+  <div class="nav-links">
+    <a href="#demo" class="nav-link">Demo</a>
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="#integrations" class="nav-link">Integrations</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-signin" id="navSignin">Sign in</button>
+    <button class="nav-cta wt">Book a walkthrough</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-line"></div>
+  <div id="hero-grid-lines"></div>
+  <div id="aurora"><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div></div>
+  <canvas id="sparks"></canvas>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag"><span class="tag-dot"></span>The AI front desk — for the art of skin</div>
+      <h1>
+        <span class="h1-line"><span class="h1-plain" style="animation-delay:.18s">Every </span><span class="rotate-word-wrap" style="animation-delay:.18s"><span id="rotWord" class="rw rw-enter">HydraFacial</span></span></span>
+        <span class="h1-line"><span style="animation-delay:.35s">deserves a <em>perfect</em> welcome.</span></span>
+      </h1>
+      <p class="hero-sub">Your clients deserve warmth the moment they call — not voicemail. Velora answers, knows your menu, and holds the slot before they hang up. Day, evening, and long after you've turned off the lights.</p>
+      <div class="hero-actions">
+        <button class="btn-primary wt">Book a live walkthrough →</button>
+        <a href="#compare" class="btn-ghost">See a real call</a>
+      </div>
+      <div class="hero-proof">
+        <span class="proof-item"><span class="proof-check">✦</span> No setup fees</span>
+        <span class="proof-item"><span class="proof-check">✦</span> 30-day guarantee</span>
+        <span class="proof-item"><span class="proof-check">✦</span> Live in 48 hours</span>
+      </div>
+      <div class="live-counter">
+        <span class="lc-dot"></span>
+        <div class="lc-text">appointments booked tonight</div>
+        <div class="lc-num" id="liveNum">—</div>
+      </div>
+    </div>
+    <div class="hero-ui-wrap">
+      <div class="call-float">
+        <div class="call-outer" style="position:relative">
+          <div class="radar-ring" style="animation-delay:0s"></div>
+          <div class="radar-ring" style="animation-delay:.9s"></div>
+          <div class="radar-ring" style="animation-delay:1.8s"></div>
+          <div class="call-card">
+            <div class="card-scanline"></div>
+            <div class="call-bar">
+              <div class="cdot" style="background:#ff5f57"></div>
+              <div class="cdot" style="background:#febc2e;margin-left:4px"></div>
+              <div class="cdot" style="background:#28c840;margin-left:4px"></div>
+              <span class="call-bar-label">Velora · Front Desk</span>
+              <span class="call-bar-live"><span class="live-dot"></span>Live</span>
+            </div>
+            <div class="call-tabs" id="callTabs">
+              <div class="call-tab active">Ringing</div>
+              <div class="call-tab">Live</div>
+              <div class="call-tab">Holding</div>
+              <div class="call-tab">Booked</div>
+            </div>
+            <div class="call-body">
+              <div class="call-who">
+                <div class="call-avatar ringing" id="callAvatar">A</div>
+                <div><div class="call-name-h">Aria</div><div class="call-role">Reception · Glow Med Spa</div></div>
+                <div class="call-badge" id="callBadge">Incoming</div>
+              </div>
+              <div class="call-line-row">
+                <span class="call-timer" id="callTimer">00:00</span>
+                <div class="waveform quiet" id="waveform">
+                  <div class="wave-bar" style="height:3px"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                  <div class="wave-bar" style="height:6px"></div><div class="wave-bar"></div><div class="wave-bar" style="height:5px"></div>
+                  <div class="wave-bar" style="height:3px"></div><div class="wave-bar"></div>
+                </div>
+              </div>
+              <div class="call-line-label" id="callLineLabel">Glow Med Spa · main line</div>
+              <div class="booking-head">Tonight's book</div>
+              <div class="booking-slot hl" id="slot1"><span class="slot-time">Sat 2:00</span><span class="slot-svc">HydraFacial · Maya</span><span class="slot-tag tag-held" id="s1tag">Holding</span></div>
+              <div class="booking-slot"><span class="slot-time">Sat 2:45</span><span class="slot-svc">VI Peel · Lena</span><span class="slot-tag tag-open">Open</span></div>
+              <div class="booking-slot"><span class="slot-time">Sun 11:00</span><span class="slot-svc">Botox · Dr. Chen</span><span class="slot-tag tag-open">Open</span></div>
+              <div class="call-note" id="callNote">Waiting for caller<span id="ncur" style="animation:typeCursor 1s ease-in-out infinite;display:inline-block;margin-left:1px">|</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>Lumière Aesthetics · <em>HydraFacial Deluxe</em> · Sat 2:00 · booked</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>3 calls answered during <em>a double Botox session</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Revive Med Spa · <em>VI Peel</em> recovered at 10:58 PM</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Pre-care instructions sent · <em>retinol pause confirmed</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Morpheus8 consult · <em>booked in 52 seconds</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Post-visit review request sent · <em>5-star Google review received</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>No-show rate <em>−68%</em> · Aura Skin Studio · 90 days</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Microneedling + PRP consult · <em>Sunday 11 AM · booked</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Lumière Aesthetics · <em>HydraFacial Deluxe</em> · Sat 2:00 · booked</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>3 calls answered during <em>a double Botox session</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Revive Med Spa · <em>VI Peel</em> recovered at 10:58 PM</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Pre-care instructions sent · <em>retinol pause confirmed</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Morpheus8 consult · <em>booked in 52 seconds</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Post-visit review request sent · <em>5-star Google review received</em></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>No-show rate <em>−68%</em> · Aura Skin Studio · 90 days</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Microneedling + PRP consult · <em>Sunday 11 AM · booked</em></span>
+  </div>
+</div>
+
+<!-- URGENCY STRIP -->
+<div id="urgency">
+  <div class="urgency-inner">
+    <span class="urgency-dot"></span>
+    <span id="urgencyText">4 practices in your area went live with Velora this month — <span class="urgency-hl">don't let them take your Saturday slots.</span></span>
+  </div>
+</div>
+
+<!-- FEATURED IN -->
+<div id="featured">
+  <div class="featured-inner">
+    <span class="featured-label">As seen in</span>
+    <div class="featured-names">
+      <span class="featured-name">Dermascope</span>
+      <span class="featured-name">Skin Inc.</span>
+      <span class="featured-name">MedEsthetics</span>
+      <span class="featured-name">American Spa</span>
+      <span class="featured-name">Aesthetics by Design</span>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div id="trust">
+  <div class="trust-inner">
+    <span class="trust-label">Trusted by 200+ med spas</span>
+    <div class="trust-pills">
+      <span class="trust-pill">🔒 HIPAA compliant</span>
+      <span class="trust-pill">✦ Trained on your protocol</span>
+      <span class="trust-pill">🌸 Speaks skin fluently</span>
+      <span class="trust-pill">🗓 Books into your calendar live</span>
+      <span class="trust-pill">⚡ Live in 48 hours</span>
+    </div>
+  </div>
+</div>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="inner">
+    <div class="outcomes-eyebrow"><span class="eyebrow reveal">Client outcomes</span></div>
+    <p class="outcomes-intro reveal">What practices see in their first 90 days with Velora.</p>
+    <div class="outcomes-grid reveal-s">
+      <div class="outcome-tile">
+        <div class="ot-n">94%</div>
+        <div class="ot-h">Caller satisfaction</div>
+        <div class="ot-sub">Clients rate Aria's experience as warm, efficient, and professional</div>
+      </div>
+      <div class="outcome-tile">
+        <div class="ot-n">3.2×</div>
+        <div class="ot-h">After-hours bookings</div>
+        <div class="ot-sub">Slots filled on evenings and weekends that would have gone to voicemail</div>
+      </div>
+      <div class="outcome-tile">
+        <div class="ot-n">−68%</div>
+        <div class="ot-h">No-show rate</div>
+        <div class="ot-sub">Automated pre-care reminders and confirmation sequences dramatically reduce no-shows</div>
+      </div>
+      <div class="outcome-tile">
+        <div class="ot-n">$14k</div>
+        <div class="ot-h">Avg. monthly recovery</div>
+        <div class="ot-sub">Revenue from calls that used to fall through — after-hours, missed, and abandoned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY STRIP -->
+<div id="philosophy">
+  <div class="phil-inner">
+    <div class="phil-item"><div class="phil-icon">✦</div><div class="phil-text">The booking is the beginning of the ritual</div></div>
+    <div class="phil-sep"></div>
+    <div class="phil-item"><div class="phil-icon">✦</div><div class="phil-text">Every caller deserves warmth, not voicemail</div></div>
+    <div class="phil-sep"></div>
+    <div class="phil-item"><div class="phil-icon">✦</div><div class="phil-text">Luxury is felt long before they arrive</div></div>
+    <div class="phil-sep"></div>
+    <div class="phil-item"><div class="phil-icon">✦</div><div class="phil-text">A great practice is never out of reach</div></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats" style="padding:0">
+  <div class="stats-row">
+    <div class="stat reveal d1"><div class="stat-n">24/7</div><div class="stat-h">She never leaves the desk</div><div class="stat-p">After hours, Sundays, mid-HydraFacial — your phone never goes unanswered. The warmth your clients expect, always.</div></div>
+    <div class="stat reveal d2"><div class="stat-n"><span class="cu" data-t="47" data-s="s">47s</span></div><div class="stat-h">From inquiry to booked</div><div class="stat-p">The entire booking ritual — service, timing, pre-care, confirmation — in under a minute. Every time.</div></div>
+    <div class="stat reveal d3"><div class="stat-n"><span class="cu" data-t="0" data-s="%">0%</span></div><div class="stat-h">Missed opportunities</div><div class="stat-p">No caller reaches voicemail. No slot slips away. Every interaction feels like a five-star experience.</div></div>
+  </div>
+</section>
+
+<!-- DEMO: MEET ARIA -->
+<section id="demo">
+  <div class="inner">
+    <div class="demo-grid">
+      <div>
+        <div class="eyebrow reveal">Meet Aria</div>
+        <h2 class="reveal">She sounds like <em>your team.</em></h2>
+        <p class="lead reveal">Aria doesn't sound like a bot. She sounds like your most composed, knowledgeable team member — warm, unhurried, and fluent in skin. Watch her guide a first-time caller from question to booked, in real time.</p>
+        <div class="reveal d1" style="display:flex;flex-direction:column;gap:.9rem;margin-top:2rem">
+          <div class="promise"><span class="pdot"></span>Speaks in your brand's voice — not a generic bot</div>
+          <div class="promise"><span class="pdot"></span>Handles "what's the downtime for a peel?" cold</div>
+          <div class="promise"><span class="pdot"></span>Books into your calendar while talking — real time</div>
+          <div class="promise"><span class="pdot"></span>Sends a confirmation text and email automatically</div>
+        </div>
+      </div>
+      <div class="demo-phone reveal-r">
+        <div class="demo-phone-bar">
+          <span class="demo-phone-title">Aria · Glow Med Spa</span>
+          <span class="demo-status"><span class="live-dot"></span>Live call</span>
+        </div>
+        <div class="demo-chat" id="demoChat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" style="background:var(--bg2);border-bottom:1px solid rgba(212,132,154,.1)">
+  <div class="inner">
+    <div class="eyebrow reveal">How it works</div>
+    <h2 class="reveal"><em>On</em> in 48 hours.<br><strong>You change nothing.</strong></h2>
+    <p class="lead reveal">Velora connects to your existing number, your Instagram DMs, and your booking software. We handle everything.</p>
+    <div class="how-grid">
+      <div class="how-item reveal d1"><div class="how-num">01</div><h3>The warmest first impression</h3><p>She answers on the first ring — in your voice, with your warmth. Sundays, 11 PM, mid-peel. Every caller feels the care your practice is known for.</p></div>
+      <div class="how-item reveal d2"><div class="how-num">02</div><h3>She speaks skin fluently</h3><p>Downtime, contraindications, retinol pauses, membership pricing — she knows your services the way a senior aesthetician would. No reading from a script.</p></div>
+      <div class="how-item reveal d3"><div class="how-num">03</div><h3>The ritual begins here</h3><p>Slot confirmed. Confirmation sent. Pre-care instructions delivered. The client's experience starts the moment they hang up — Velora makes sure of it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare">
+  <div class="inner">
+    <div class="eyebrow reveal">The $300 call that went to voicemail</div>
+    <h2 class="reveal"><strong>Same caller.</strong> <em>Two experiences.</em></h2>
+    <p class="lead reveal">Saturday, 7:42 PM. You're in a treatment room. A prospective client calls about a HydraFacial. What happens next defines your practice.</p>
+    <div class="compare-grid">
+      <div class="compare-card bad reveal-l d1">
+        <div class="compare-head head-bad"><span class="hdot hdot-bad"></span>The desk is in a treatment</div>
+        <div class="log-row"><span class="log-t">7:42 PM</span><span class="log-e-bad">The line rings. No one answers.</span></div>
+        <div class="log-row"><span class="log-t">7:43 PM</span><span class="log-e-bad">She hangs up. Calls your competitor.</span></div>
+        <div class="log-row"><span class="log-t">7:44 PM</span><span class="log-e-bad">Your 2:00 Saturday stays empty.</span></div>
+        <div class="log-row"><span class="log-t">Saturday</span><span class="log-e-bad">$300 HydraFacial revenue — gone.</span></div>
+      </div>
+      <div class="cg-wrap reveal-r d2">
+        <div class="cg-inner">
+          <div class="compare-head head-good"><span class="hdot hdot-good"></span>Velora is on the line</div>
+          <div class="log-row"><span class="log-t">7:42 PM</span><span class="log-e-good">First ring — Aria answers.</span><span class="log-lbl">1 ring</span></div>
+          <div class="log-row"><span class="log-t">7:43 PM</span><span class="log-e-good">Collects service, skin type, retinol.</span></div>
+          <div class="log-row"><span class="log-t">7:43 PM</span><span class="log-e-good">Holds Saturday 2:00. Confirmation sent.</span><span class="log-lbl">Booked ✦</span></div>
+          <div class="log-row"><span class="log-t">Saturday</span><span class="log-e-good">Maya arrives. Maya pays. Review follows.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--bg2);border-bottom:1px solid rgba(212,132,154,.1)">
+  <div class="inner">
+    <div class="eyebrow reveal">What owners say</div>
+    <h2 class="reveal">The phone never really closes anymore.</h2>
+    <div class="testi-grid">
+      <div class="testi reveal d1">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-q"><span class="open-q">"</span>We were losing 8 to 10 bookings a week to missed after-hours calls. Now clients book at midnight and the appointment is there in the morning.</p>
+        <div class="testi-author"><div class="testi-av">SK</div><div><div class="testi-name">Sunaina Kapoor</div><div class="testi-spa">Lumière Aesthetics · Dallas, TX</div></div></div>
+      </div>
+      <div class="testi reveal d2">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-q"><span class="open-q">"</span>My front desk was spending two hours a day answering the same five questions. Now she focuses on the clients in the spa. Revenue is up 22% and the energy has completely shifted.</p>
+        <div class="testi-author"><div class="testi-av">RM</div><div><div class="testi-name">Rena Morales</div><div class="testi-spa">Revive Med Spa · Miami, FL</div></div></div>
+      </div>
+      <div class="testi reveal d3">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-q"><span class="open-q">"</span>Our no-show rate dropped from 14% to under 4% in six weeks. The automatic reminders are the whole reason. I'm furious I didn't do this sooner.</p>
+        <div class="testi-author"><div class="testi-av">TC</div><div><div class="testi-name">Tara Chen</div><div class="testi-spa">Aura Skin Studio · Seattle, WA</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section id="integrations">
+  <div class="inner">
+    <div class="eyebrow reveal">Integrations</div>
+    <h2 class="reveal"><em>Works with</em> your existing tools.</h2>
+    <p class="lead reveal">Plug into what you already use. No migration, no new logins.</p>
+    <div class="int-grid">
+      <div class="int-card reveal d1"><div class="int-icon">📅</div><div><div class="int-name">Mindbody</div><div class="int-desc">Booking sync</div></div></div>
+      <div class="int-card reveal d2"><div class="int-icon">💅</div><div><div class="int-name">Vagaro</div><div class="int-desc">Appointments + POS</div></div></div>
+      <div class="int-card reveal d3"><div class="int-icon">🟩</div><div><div class="int-name">Square Appts</div><div class="int-desc">Live booking sync</div></div></div>
+      <div class="int-card reveal d4"><div class="int-icon">📞</div><div><div class="int-name">Your number</div><div class="int-desc">No new phone line</div></div></div>
+      <div class="int-card reveal d1"><div class="int-icon">📸</div><div><div class="int-name">Instagram DMs</div><div class="int-desc">Auto-reply + book</div></div></div>
+      <div class="int-card reveal d2"><div class="int-icon">💬</div><div><div class="int-name">Website chat</div><div class="int-desc">Embedded widget</div></div></div>
+      <div class="int-card reveal d3"><div class="int-icon">✉️</div><div><div class="int-name">SMS reminders</div><div class="int-desc">Auto sequences</div></div></div>
+      <div class="int-card reveal d4"><div class="int-icon">⭐</div><div><div class="int-name">Google Reviews</div><div class="int-desc">Post-visit requests</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE VISUAL -->
+<section id="practice">
+  <div class="inner">
+    <div class="practice-grid">
+      <div class="practice-visual reveal-l">
+        <div class="practice-card-stack">
+          <div class="pcard pcard-1">
+            <div class="pcard-label">Saturday · 7:42 PM · Incoming call</div>
+            <div class="pcard-service">HydraFacial Deluxe</div>
+            <div class="pcard-detail">First-time client · retinol concern · 60 min</div>
+            <div class="pcard-row"><span class="pcard-row-icon"></span><span style="color:var(--text-2);flex:1">Pre-care instructions sent</span></div>
+            <div class="pcard-row"><span class="pcard-row-icon"></span><span style="color:var(--text-2);flex:1">Saturday 2:00 PM · held</span><span class="pcard-status ps-held">Holding</span></div>
+            <div class="pcard-row"><span class="pcard-row-icon"></span><span style="color:var(--text-2);flex:1">Confirmation SMS sent</span></div>
+          </div>
+          <div class="pcard pcard-2">
+            <div class="pcard-label">Booked · 47 seconds after call</div>
+            <div class="pcard-service">Maya Chen</div>
+            <div class="pcard-detail">Saturday 2:00 PM · HydraFacial Deluxe</div>
+            <div class="pcard-row"><span class="pcard-row-icon"></span><span style="color:var(--text-2);flex:1">Reminder scheduled for Friday</span><span class="pcard-status ps-booked">Booked ✦</span></div>
+            <div class="pcard-row"><span class="pcard-row-icon"></span><span style="color:var(--text-2);flex:1">Post-visit review request queued</span></div>
+            <div class="pcard-row"><span class="pcard-row-icon"></span><span style="color:var(--text-2);flex:1">Revenue: $285 confirmed</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="eyebrow">Every booking, handled</div>
+        <h2 style="font-family:var(--serif);font-size:clamp(2.4rem,4.5vw,4rem);font-weight:300;font-style:italic;letter-spacing:-.01em;line-height:1.08;margin-bottom:1rem">
+          The whole experience — <em>from first ring to five stars.</em>
+        </h2>
+        <p style="font-size:.95rem;color:var(--text-3);line-height:2;margin-bottom:2rem">Velora doesn't just answer calls. She completes the entire booking ritual: service selection, pre-care guidance, confirmation, reminders, and a post-visit review request — without your team touching a single thing.</p>
+        <div style="display:flex;flex-direction:column;gap:.7rem">
+          <div class="promise"><span class="pdot"></span>Pre-care instructions sent immediately after booking</div>
+          <div class="promise"><span class="pdot"></span>48-hour reminder with prep details specific to their service</div>
+          <div class="promise"><span class="pdot"></span>Day-of confirmation text so they never forget</div>
+          <div class="promise"><span class="pdot"></span>Post-visit Google review request — timed perfectly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL SECTION -->
+<section id="ritual" style="background:var(--bg2);border-bottom:1px solid rgba(212,132,154,.1)">
+  <div class="inner">
+    <div class="ritual-grid">
+      <div class="ritual-left reveal-l">
+        <div class="eyebrow">The Velora difference</div>
+        <h2><em>A reception</em> worthy of your work.</h2>
+        <p style="font-size:1rem;color:var(--text-3);line-height:2;max-width:440px;margin-top:.5rem">You spend hours perfecting every protocol. Your front desk should match that standard — warm, knowledgeable, and effortlessly composed. Velora was built for practices that take their craft seriously.</p>
+      </div>
+      <div class="ritual-cards">
+        <div class="ritual-card reveal d1">
+          <div class="rc-icon">🌸</div>
+          <div class="rc-body">
+            <div class="rc-title">Trained on your menu</div>
+            <div class="rc-text">She knows the difference between a Hydrojelly and a HydraFacial, when to mention downtime, and which treatments require retinol pauses — before the client asks.</div>
+          </div>
+        </div>
+        <div class="ritual-card reveal d2">
+          <div class="rc-icon">🕊</div>
+          <div class="rc-body">
+            <div class="rc-title">Calm under pressure</div>
+            <div class="rc-text">She handles back-to-back calls, angry callers, and last-minute changes without breaking a beat. No hold music. No "let me check with someone."</div>
+          </div>
+        </div>
+        <div class="ritual-card reveal d3">
+          <div class="rc-icon">✨</div>
+          <div class="rc-body">
+            <div class="rc-title">The follow-through</div>
+            <div class="rc-text">Confirmation texts, pre-care reminders, post-visit review requests — all automatic, all in your voice. The client feels cared for long before they arrive.</div>
+          </div>
+        </div>
+        <div class="ritual-card reveal d4">
+          <div class="rc-icon">🔮</div>
+          <div class="rc-body">
+            <div class="rc-title">Insight, not just answers</div>
+            <div class="rc-text">Every week you get a clear report: calls handled, revenue recovered, no-shows prevented. Know exactly what Velora saved you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--bg)">
+  <div class="inner" style="text-align:center">
+    <div class="eyebrow reveal">Pricing</div>
+    <h2 class="reveal"><em>One flat rate.</em><br><strong>Everything included.</strong></h2>
+    <p class="lead reveal" style="margin:0 auto 2rem">No setup fees, no per-call charges, no surprises.</p>
+    <div class="price-toggle-wrap reveal">
+      <span class="ptog-label active" id="togMonthly">Monthly</span>
+      <div class="ptog-track" id="togTrack"><div class="ptog-thumb"></div></div>
+      <span class="ptog-label" id="togAnnual">Annual</span>
+      <span class="price-save" id="priceSave">Save $1,188/yr</span>
+    </div>
+    <div class="price-wrap">
+      <div class="price-card reveal-s">
+        <div class="price-inner-wrap">
+          <div class="price-content" style="text-align:left">
+            <div class="price-pill">Most popular</div>
+            <div class="price-name">Velora Pro</div>
+            <p class="price-desc">Fully set up and managed for you. Live in 48 hours — or your first month free.</p>
+            <div class="price-amount"><span class="price-cur">$</span><span class="price-num" id="priceNum">497</span><span class="price-per" id="pricePer">/month</span></div>
+            <p class="price-note" id="priceNote">Billed monthly · cancel anytime · no lock-in</p>
+            <ul class="features">
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>Unlimited inbound calls &amp; DMs — 24/7</li>
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>Direct integration with your booking calendar</li>
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>Automated reminders — SMS &amp; email</li>
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>No-show re-booking sequences</li>
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>Instagram DMs + website chat widget</li>
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>Weekly performance report</li>
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>Full setup by our team — you do nothing</li>
+              <li><span class="fc"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#D4849A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>HIPAA-compliant data handling</li>
+            </ul>
+            <button class="btn-primary wt" style="width:100%;justify-content:center;display:flex;border-radius:12px">Get started — Book a free demo</button>
+            <p class="guarantee" style="margin-top:1.2rem">✦ 30-day money-back guarantee. More booked appointments in your first month or you pay nothing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="inner">
+    <div class="eyebrow reveal">Questions</div>
+    <h2 class="reveal">Everything you're <em>wondering.</em></h2>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <div class="faq-q">Does Velora really sound human?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes — and we customize the voice, tone, and vocabulary to match your brand before you go live. We don't use a generic voice. You'll approve how Aria sounds during the demo before anything is turned on.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if a caller asks something Aria doesn't know?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">She handles it gracefully — tells the caller she'll have someone follow up, takes a callback number, and flags the conversation for your team. She never guesses or makes something up. You set the boundaries; she respects them.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does setup actually take?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">48 hours from the time we get your service menu and calendar access. Our team handles everything — you just review and approve before we flip the switch. There's no new app to learn, no changes to your phone number, and no onboarding your staff needs to do.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does it work with Mindbody / Vagaro / Square?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes to all three, plus most other booking platforms used by med spas and aesthetics practices. If you're on something niche, ask us — we've likely seen it before or can integrate it in the setup window.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is this HIPAA compliant?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We sign a BAA with every practice, use encrypted storage for all PHI, and our infrastructure meets HIPAA's technical safeguard requirements. We can walk you through the specifics during the demo if your compliance team needs it.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What happens if I want to cancel?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Cancel any time — no notice period, no cancellation fee. We'll offboard you cleanly and return control of your number within 24 hours. We offer a 30-day money-back guarantee if you don't see measurable results in the first month.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE CALCULATOR -->
+<section id="calculator">
+  <div class="inner" style="text-align:center">
+    <div class="eyebrow reveal">Revenue calculator</div>
+    <h2 class="reveal" style="margin-bottom:.5rem">How much are you <em>leaving behind?</em></h2>
+    <p class="lead reveal" style="margin:0 auto 3rem">Drag the sliders — see what your missed calls are actually costing you.</p>
+    <div class="calc-wrap reveal-s">
+      <div class="calc-title">Your missed call cost</div>
+      <p class="calc-sub">Based on industry averages across 200+ med spa practices using Velora.</p>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Missed calls per week</label>
+          <input type="range" id="rCalls" min="1" max="40" value="12">
+          <div class="calc-val"><span id="vCalls">12</span> calls/wk</div>
+        </div>
+        <div class="calc-field">
+          <label>Average booking value</label>
+          <input type="range" id="rValue" min="100" max="800" step="25" value="275">
+          <div class="calc-val">$<span id="vValue">275</span></div>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Conversion rate if answered</label>
+          <input type="range" id="rConv" min="20" max="85" value="55">
+          <div class="calc-val"><span id="vConv">55</span>%</div>
+        </div>
+        <div class="calc-field">
+          <label>Weeks per year</label>
+          <input type="range" id="rWeeks" min="40" max="52" value="50">
+          <div class="calc-val"><span id="vWeeks">50</span> weeks</div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-result-label">Estimated annual revenue lost to missed calls</div>
+        <div class="calc-result-num" id="calcResult">$90,750</div>
+        <div class="calc-result-sub">Velora recovers an average of <strong style="color:var(--rose2)">68%</strong> of this — that's <strong id="calcRecovered" style="color:#86efac">$61,710/yr</strong> back in your pocket.</div>
+      </div>
+      <button class="btn-primary wt" style="width:100%;justify-content:center;display:flex;border-radius:12px;margin-top:1.5rem">I want to recover this revenue →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="background:var(--bg2)">
+  <div class="inner">
+    <div class="cta-grid">
+      <div>
+        <div class="eyebrow reveal">Get started today</div>
+        <h2 class="reveal">Hear her answer <em>your</em> calls.</h2>
+        <p class="cta-left-p reveal">20 minutes. You'll hear Aria speak in your brand's voice, navigate your actual services, handle pre-care questions, and book into your calendar — live. No pitch, no slides. Just the product.</p>
+        <div class="promises reveal d1">
+          <div class="promise"><span class="pdot"></span>We get back within one business day</div>
+          <div class="promise"><span class="pdot"></span>Real demo — not a slideshow or a pitch deck</div>
+          <div class="promise"><span class="pdot"></span>Ready to go? Live in 48 hours</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="demoForm">
+          <div class="form-row">
+            <div class="fg"><label>Your Name</label><input type="text" name="name" placeholder="Jessica Liu" required></div>
+            <div class="fg"><label>Spa Name</label><input type="text" name="business" placeholder="Glow Med Spa" required></div>
+          </div>
+          <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(555) 000-0000" required></div>
+          <div class="fg"><label>Email</label><input type="email" name="email" placeholder="jessica@glowmedspa.com" required></div>
+          <button type="submit" class="btn-primary btn-submit">Book My Free Demo →</button>
+        </form>
+        <div class="success" id="formSuccess"><h3>You're on the book.</h3><p>We'll be in touch within one business day.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">Velora</a>
+      <p>The AI receptionist built for med spas. Answers every call, books every appointment — while you're in a treatment.</p>
+    </div>
+    <div><div class="footer-col-title">Product</div><ul class="footer-links"><li><a href="#demo">Meet Aria</a></li><li><a href="#how">How it works</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><div class="footer-col-title">Legal</div><ul class="footer-links"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">HIPAA Notice</a></li><li><a href="#">Security</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Velora AI, Inc. All rights reserved.</span>
+    <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+  </div>
+</footer>
+
+<script>
+/* ── PROGRESS ── */
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>prog.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%',{passive:true});
+
+
+/* ── CANVAS SPARKLE + NETWORK ── */
+(function(){
+  const c=document.getElementById('sparks'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  resize();window.addEventListener('resize',resize,{passive:true});
+  for(let i=0;i<120;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.26,r:Math.random()*2+.4,hue:Math.random()<.55?'212,132,154':Math.random()<.5?'196,149,106':'220,100,140'});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${p.hue},.38)`;ctx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<150){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(212,132,154,${(1-d/150)*.12})`;ctx.lineWidth=.7;ctx.stroke()}
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── CURSOR + TRAIL ── */
+const glow=document.getElementById('glow'),glow2=document.getElementById('glow2');
+let gx=0,gy=0,g2x=0,g2y=0,mx=window.innerWidth/2,my=window.innerHeight/2,trailTick=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;glow.style.opacity='1';glow2.style.opacity='1';
+  if(++trailTick%3===0){
+    const t=document.createElement('div');t.className='cursor-trail';
+    const sz=Math.random()*6+3;const hue=Math.random()<.5?'212,132,154':'196,149,106';
+    t.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX}px;top:${e.clientY}px;background:rgba(${hue},.65);`;
+    document.body.appendChild(t);setTimeout(()=>t.remove(),700);
+  }
+},{passive:true});
+document.addEventListener('mouseleave',()=>{glow.style.opacity='0';glow2.style.opacity='0'});
+(function loop(){
+  gx+=(mx-gx)*.07;gy+=(my-gy)*.07;
+  g2x+=(mx-g2x)*.18;g2y+=(my-g2y)*.18;
+  glow.style.left=gx+'px';glow.style.top=gy+'px';
+  glow2.style.left=g2x+'px';glow2.style.top=g2y+'px';
+  requestAnimationFrame(loop);
+})();
+
+/* ── REVEAL ── */
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-s,.eyebrow').forEach(el=>ro.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in),.reveal-l:not(.in),.reveal-r:not(.in),.reveal-s:not(.in),.eyebrow:not(.in)').forEach(el=>el.classList.add('in')),1800);
+
+/* ── COUNT UP ── */
+const cuObs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.t,suf=el.dataset.s||'';
+  if(target===0){el.textContent='0'+suf;cuObs.unobserve(el);return}
+  let cur=Math.max(0,target-40),step=16,inc=(target-cur)/(1400/step);
+  const iv=setInterval(()=>{cur=Math.min(target,cur+inc);el.textContent=Math.round(cur)+suf;if(cur>=target)clearInterval(iv)},step);
+  cuObs.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.cu').forEach(el=>cuObs.observe(el));
+
+/* ── LIVE COUNTER ── */
+(function(){const el=document.getElementById('liveNum');let n=Math.floor(Math.random()*8)+5;el.textContent=n;setInterval(()=>{if(Math.random()<.38){n++;el.style.transform='scale(1.3)';setTimeout(()=>{el.style.transform='';el.textContent=n},350)}},4200)})();
+
+/* ── CALL UI ── */
+(function(){
+  const tabs=[...document.querySelectorAll('.call-tab')];
+  const badge=document.getElementById('callBadge');
+  const note=document.getElementById('callNote');
+  const ncur=document.getElementById('ncur');
+  const s1tag=document.getElementById('s1tag');
+  const s1el=document.getElementById('slot1');
+  const timer=document.getElementById('callTimer');
+  const label=document.getElementById('callLineLabel');
+  const avatar=document.getElementById('callAvatar');
+  const wave=document.getElementById('waveform');
+  const stages=[
+    {tab:0,badge:'Incoming',note:'Waiting for caller',s1:'Holding',s1c:'slot-tag tag-held',lbl:'Glow Med Spa · main line',ring:true,quiet:true},
+    {tab:1,badge:'Live',note:'Asking about retinol pre-care',s1:'Holding',s1c:'slot-tag tag-held',lbl:'Collecting details · retinol',ring:false,quiet:false},
+    {tab:2,badge:'Holding',note:'Confirming Saturday 2:00',s1:'Holding',s1c:'slot-tag tag-held',lbl:'Saturday 2:00 · HydraFacial',ring:false,quiet:false},
+    {tab:3,badge:'Booked ✦',note:'Confirmation sent to Maya',s1:'Booked ✦',s1c:'slot-tag tag-booked',lbl:'Maya · confirmation sent ✦',ring:false,quiet:true},
+  ];
+  let i=0,sec=0;
+  setInterval(()=>{sec++;timer.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+  function typeNote(text){let j=0;note.textContent='';if(ncur)note.appendChild(ncur);const iv=setInterval(()=>{if(j>=text.length){clearInterval(iv);return}note.textContent=text.slice(0,++j);if(ncur)note.appendChild(ncur)},38)}
+  function go(idx){const s=stages[idx];tabs.forEach((t,n)=>t.classList.toggle('active',n===s.tab));badge.textContent=s.badge;s1tag.className=s.s1c;s1tag.textContent=s.s1;s1el.classList.toggle('hl',idx<3);label.textContent=s.lbl;avatar.classList.toggle('ringing',s.ring);wave.classList.toggle('quiet',s.quiet);typeNote(s.note)}
+  setInterval(()=>{i=(i+1)%4;if(i===0)sec=0;go(i)},3500);
+})();
+
+/* ── ARIA CHAT DEMO ── */
+(function(){
+  const chat=document.getElementById('demoChat');
+  const conversation=[
+    {them:true,text:'Hi, I\'m calling about a HydraFacial — do you have anything this Saturday?',delay:400},
+    {them:false,text:'We do! Saturday has a 2:00 PM opening with our lead aesthetician. Can I grab your name?',delay:1200},
+    {them:true,text:'It\'s Maya. Also — I\'ve been using retinol. Is that okay?',delay:2200},
+    {them:false,text:'Good to know, Maya. We\'ll ask you to pause retinol 48 hours before — totally normal. Does 2:00 PM work for you?',delay:3400},
+    {them:true,text:'Yes, perfect.',delay:4600},
+    {them:false,text:'Wonderful. I\'ve held that slot for you — confirmation going to your phone now. See you Saturday ✦',delay:5200},
+  ];
+  let idx=0;
+  function addMsg(m,i){
+    setTimeout(()=>{
+      // typing indicator
+      if(!m.them){
+        const ti=document.createElement('div');ti.className='msg msg-us';
+        ti.innerHTML='<div class="bubble bubble-us"><div class="typing-ind"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>';
+        chat.appendChild(ti);chat.scrollTop=chat.scrollHeight;
+        setTimeout(()=>{
+          ti.remove();
+          const el=document.createElement('div');el.className='msg msg-us';
+          el.innerHTML=`<div class="msg-label">Aria · Velora</div><div class="bubble bubble-us">${m.text}</div>`;
+          chat.appendChild(el);chat.scrollTop=chat.scrollHeight;
+        },700);
+      } else {
+        const el=document.createElement('div');el.className='msg msg-them';
+        el.innerHTML=`<div class="msg-label">Caller</div><div class="bubble bubble-them">${m.text}</div>`;
+        chat.appendChild(el);chat.scrollTop=chat.scrollHeight;
+      }
+    },m.delay);
+  }
+  const chatObs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){conversation.forEach((m,i)=>addMsg(m,i));chatObs.disconnect()}
+  },{threshold:.3});
+  if(chat)chatObs.observe(chat);
+})();
+
+/* ── PRICING TOGGLE ── */
+(function(){
+  const track=document.getElementById('togTrack');
+  const mLabel=document.getElementById('togMonthly');
+  const aLabel=document.getElementById('togAnnual');
+  const save=document.getElementById('priceSave');
+  const num=document.getElementById('priceNum');
+  const per=document.getElementById('pricePer');
+  const note=document.getElementById('priceNote');
+  let annual=false;
+  function toggle(){
+    annual=!annual;track.classList.toggle('annual',annual);
+    mLabel.classList.toggle('active',!annual);aLabel.classList.toggle('active',annual);
+    save.classList.toggle('show',annual);
+    num.textContent=annual?'414':'497';
+    per.textContent=annual?'/month':'/month';
+    note.textContent=annual?'Billed $4,968/yr · 2 months free · cancel anytime':'Billed monthly · cancel anytime · no lock-in';
+  }
+  track.addEventListener('click',toggle);
+  mLabel.addEventListener('click',()=>{if(annual)toggle()});
+  aLabel.addEventListener('click',()=>{if(!annual)toggle()});
+})();
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight='0'});
+    if(!isOpen){item.classList.add('open');item.querySelector('.faq-a').style.maxHeight=item.querySelector('.faq-a-inner').scrollHeight+32+'px'}
+  });
+});
+
+/* ── TOASTS ── */
+(function(){
+  const msgs=[
+    {icon:'🌸',title:'HydraFacial just booked',sub:'Sat 2:00 · Glow Med Spa',dur:4200},
+    {icon:'📞',title:'Missed call recovered',sub:'Caller booked a VI Peel for Sunday',dur:3800},
+    {icon:'✨',title:'5-star review requested',sub:'Post-visit message sent automatically',dur:4000},
+    {icon:'🌸',title:'Botox consult confirmed',sub:'Sun 11:00 · Dr. Chen',dur:4200},
+    {icon:'💬',title:'Instagram DM converted',sub:'HydraFacial → Sat 2:45 booked',dur:3900},
+    {icon:'🔔',title:'No-show re-booked',sub:'Slot recovered for next Thursday',dur:4100},
+    {icon:'✨',title:'Last-minute slot filled',sub:'Sun 3:15 · VI Peel · Priya',dur:4200},
+    {icon:'📞',title:'After-hours call answered',sub:'Botox consult at 11:38 PM',dur:3800},
+  ];
+  const container=document.getElementById('toasts');let idx=0;
+  function show(){const t=msgs[idx%msgs.length];idx++;const el=document.createElement('div');el.className='toast';el.innerHTML=`<span class="toast-icon">${t.icon}</span><div><div class="toast-title">${t.title}</div><div class="toast-sub">${t.sub}</div></div><div class="toast-bar" style="animation-duration:${t.dur}ms"></div>`;container.appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400)},t.dur)}
+  setTimeout(()=>{show();setInterval(show,4800)},2200);
+})();
+
+/* ── PARALLAX ── */
+window.addEventListener('scroll',()=>{const y=window.scrollY;document.querySelector('.blob-a').style.transform=`translateY(${y*.1}px)`;document.querySelector('.blob-b').style.transform=`translateY(${-y*.06}px)`},{passive:true});
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.btn-primary,.btn-ghost,.nav-cta').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`});
+  btn.addEventListener('mouseleave',()=>btn.style.transform='');
+});
+
+/* ── MODALS ── */
+const modal=document.getElementById('modal');
+function openModal(){modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('modalX').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.querySelectorAll('.wt').forEach(b=>b.addEventListener('click',openModal));
+document.getElementById('walkthroughForm').addEventListener('submit',function(e){
+  e.preventDefault();const d=new FormData(this);
+  window.location.href='mailto:hello@veloraai.com?subject='+encodeURIComponent('Velora Demo — '+d.get('business'))+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nSpa: '+d.get('business')+'\nPhone: '+d.get('phone')+'\nEmail: '+d.get('email'));
+  this.style.display='none';document.getElementById('walkthroughSuccess').style.display='block';
+});
+const signinModal=document.getElementById('signin-modal');
+function openSignin(){signinModal.classList.add('open');document.body.style.overflow='hidden'}
+function closeSignin(){signinModal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('signinX').addEventListener('click',closeSignin);
+document.getElementById('navSignin').addEventListener('click',openSignin);
+signinModal.addEventListener('click',e=>{if(e.target===signinModal)closeSignin()});
+document.getElementById('googleBtn').addEventListener('click',()=>alert('Contact hello@veloraai.com to get started.'));
+document.getElementById('signinForm').addEventListener('submit',e=>{e.preventDefault();alert('Dashboard access is set up during onboarding.')});
+document.getElementById('demoForm').addEventListener('submit',function(e){
+  e.preventDefault();const d=new FormData(this);
+  window.location.href='mailto:hello@veloraai.com?subject='+encodeURIComponent('Velora Demo — '+d.get('business'))+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nSpa: '+d.get('business')+'\nPhone: '+d.get('phone')+'\nEmail: '+d.get('email'));
+  this.style.display='none';document.getElementById('formSuccess').style.display='block';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSignin()}});
+
+/* ── OUTCOME TILE REVEAL ── */
+document.querySelectorAll('.outcome-tile').forEach((tile,i)=>{
+  tile.style.opacity='0';tile.style.transform='scale(.88) translateY(20px)';
+  tile.style.transition=`opacity .7s ${i*.12}s ease, transform .7s ${i*.12}s cubic-bezier(.16,1,.3,1)`;
+  const obs=new IntersectionObserver(e=>{
+    if(!e[0].isIntersecting)return;obs.disconnect();
+    tile.style.opacity='1';tile.style.transform='none';
+  },{threshold:.3});
+  obs.observe(tile);
+});
+
+/* ── WORD-SPLIT REVEAL on h2 in new sections ── */
+(function(){
+  const targets=['#outcomes h2','#practice h2','#ritual h2'];
+  targets.forEach(sel=>{
+    const el=document.querySelector(sel);
+    if(!el)return;
+    const raw=el.innerHTML;
+    const words=raw.split(/(<[^>]+>|[^<\s]+)/g).filter(Boolean);
+    el.innerHTML=words.map((w,i)=>{
+      if(w.startsWith('<'))return w;
+      if(w.trim()==='')return w;
+      return `<span style="display:inline-block;overflow:hidden"><span style="display:inline-block;animation:wordReveal .75s cubic-bezier(.16,1,.3,1) ${i*.04}s both">${w}</span></span>`;
+    }).join('');
+  });
+})();
+
+/* ── STAGGER FEATURED NAMES ── */
+document.querySelectorAll('.featured-name').forEach((el,i)=>{
+  el.style.opacity='0';el.style.transform='translateY(12px)';el.style.transition=`opacity .6s ${.1+i*.12}s ease, transform .6s ${.1+i*.12}s ease`;
+  const obs=new IntersectionObserver(e=>{if(e[0].isIntersecting){el.style.opacity='';el.style.transform='';obs.disconnect()}},{threshold:.3});
+  obs.observe(el);
+});
+
+/* ── HERO HEADLINE BREATHE ── */
+const heroH=document.querySelector('h1 em');
+if(heroH)heroH.style.animation='shimmer 4s linear infinite,textGlow 5s ease-in-out infinite,heroBreath 6s ease-in-out infinite';
+
+/* ── STICKY BAR ── */
+(function(){
+  const bar=document.getElementById('sticky-bar');
+  let dismissed=false;
+  window.addEventListener('scroll',()=>{if(!dismissed&&window.scrollY>400)bar.classList.add('visible')},{passive:true});
+  document.getElementById('stickyClose').addEventListener('click',()=>{dismissed=true;bar.classList.remove('visible')});
+})();
+
+/* ── 3D CARD TILT ── */
+document.querySelectorAll('.ritual-card,.testi,.int-card').forEach(card=>{
+  card.classList.add('tilt');
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(600px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* ── BUTTON RIPPLE ── */
+document.querySelectorAll('.btn-primary').forEach(btn=>{
+  btn.style.position='relative';btn.style.overflow='hidden';
+  btn.addEventListener('click',e=>{
+    const r=btn.getBoundingClientRect();const d=Math.max(r.width,r.height)*2;
+    const dot=document.createElement('span');dot.className='ripple-dot';
+    dot.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    btn.appendChild(dot);setTimeout(()=>dot.remove(),700);
+  });
+});
+
+/* ── DRAW UNDERLINE ON SCROLL ── */
+document.querySelectorAll('h2').forEach(h=>{
+  const ro2=new IntersectionObserver(e=>{if(e[0].isIntersecting){h.classList.add('in');ro2.disconnect()}},{threshold:.4});
+  ro2.observe(h);
+  const em=h.querySelector('em');
+  if(em){em.style.position='relative';const u=document.createElement('span');
+    u.style.cssText='position:absolute;bottom:-3px;left:0;height:1px;width:0;background:linear-gradient(90deg,#D4849A,#C4956A);transition:width 1.1s .2s cubic-bezier(.16,1,.3,1)';
+    em.appendChild(u);
+    const ro3=new IntersectionObserver(e=>{if(e[0].isIntersecting){setTimeout(()=>u.style.width='100%',100);ro3.disconnect()}},{threshold:.5});
+    ro3.observe(h);
+  }
+});
+
+/* ── ROTATING WORDS ── */
+(function(){
+  const el=document.getElementById('rotWord');
+  if(!el)return;
+  const words=['HydraFacial','VI Peel','Morpheus8','Botox consult'];
+  let i=0;
+  setInterval(()=>{
+    el.classList.add('rw-hidden');
+    setTimeout(()=>{
+      i=(i+1)%words.length;
+      el.textContent=words[i];
+      el.classList.remove('rw-hidden');
+    },300);
+  },3200);
+})();
+
+/* ── URGENCY STRIP CYCLE ── */
+(function(){
+  const msgs=[
+    '4 practices in your area went live this month — <span class="urgency-hl">don\'t let them take your Saturday slots.</span>',
+    'The average med spa misses <span class="urgency-hl">$90k/yr</span> in after-hours revenue.',
+    'Velora is answering calls right now for <span class="urgency-hl">200+ med spas</span> across the US.',
+    'A VI Peel just booked at <span class="urgency-hl">11:48 PM</span> — while the desk was off.',
+  ];
+  const el=document.getElementById('urgencyText');let i=0;
+  if(el)setInterval(()=>{el.style.opacity='0';setTimeout(()=>{i=(i+1)%msgs.length;el.innerHTML=msgs[i];el.style.opacity='1'},350)},5000);
+  if(el)el.style.transition='opacity .35s';
+})();
+
+/* ── REVENUE CALCULATOR ── */
+(function(){
+  const sliders={calls:document.getElementById('rCalls'),value:document.getElementById('rValue'),conv:document.getElementById('rConv'),weeks:document.getElementById('rWeeks')};
+  const vals={calls:document.getElementById('vCalls'),value:document.getElementById('vValue'),conv:document.getElementById('vConv'),weeks:document.getElementById('vWeeks')};
+  const result=document.getElementById('calcResult');
+  const recovered=document.getElementById('calcRecovered');
+  function calc(){
+    const c=+sliders.calls.value,v=+sliders.value.value,cv=+sliders.conv.value/100,w=+sliders.weeks.value;
+    vals.calls.textContent=c;vals.value.textContent=v;vals.conv.textContent=Math.round(cv*100);vals.weeks.textContent=w;
+    const lost=Math.round(c*v*cv*w);
+    const rec=Math.round(lost*.68);
+    result.textContent='$'+lost.toLocaleString();
+    recovered.textContent='$'+rec.toLocaleString()+'/yr';
+    // update slider track fill
+    Object.entries(sliders).forEach(([k,s])=>{
+      const pct=((s.value-s.min)/(s.max-s.min)*100).toFixed(1)+'%';
+      s.style.setProperty('--pct',pct);
+    });
+  }
+  Object.values(sliders).forEach(s=>s.addEventListener('input',calc));
+  calc();
+})();
+
+
+/* ── STAT REVEAL ── */
+document.querySelectorAll('.stat').forEach((el,i)=>{
+  el.style.opacity='0';el.style.transform='translateY(24px)';
+  el.style.transition=`opacity .8s ${i*.18}s ease, transform .8s ${i*.18}s cubic-bezier(.16,1,.3,1)`;
+  const obs=new IntersectionObserver(e=>{
+    if(!e[0].isIntersecting)return;obs.disconnect();
+    el.style.opacity='1';el.style.transform='none';
+  },{threshold:.3});
+  obs.observe(el);
+});
+
+/* ── H2 GLINT ON SCROLL ── */
+(function(){
+  document.querySelectorAll('h2').forEach(h=>{
+    // wrap text nodes for glint overlay
+    const obs=new IntersectionObserver(e=>{
+      if(!e[0].isIntersecting)return;obs.disconnect();
+      setTimeout(()=>{h.classList.add('glinted')},250);
+    },{threshold:.5});
+    obs.observe(h);
+  });
+})();
+
+/* ── NAV ACTIVE SECTION INDICATOR ── */
+(function(){
+  const links=document.querySelectorAll('.nav-link[href^="#"]');
+  const sectionIds=[...links].map(l=>l.getAttribute('href').slice(1));
+  const sections=sectionIds.map(id=>document.getElementById(id)).filter(Boolean);
+  function update(){
+    const y=window.scrollY+200;
+    let active=null;
+    sections.forEach((s,i)=>{if(s.offsetTop<=y)active=i});
+    links.forEach((l,i)=>l.classList.toggle('nav-active',i===active));
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+
+
+/* ── CARD INNER MOUSE GLOW ── */
+document.querySelectorAll('.ritual-card,.testi,.int-card,.compare-card,.how-item').forEach(card=>{
+  card.style.position='relative';card.style.overflow='hidden';
+  const mg=document.createElement('div');mg.className='card-mg';card.appendChild(mg);
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    mg.style.left=(e.clientX-r.left)+'px';mg.style.top=(e.clientY-r.top)+'px';mg.style.opacity='1';
+  });
+  card.addEventListener('mouseleave',()=>mg.style.opacity='0');
+});
+
+
+/* ── CTA SECTION AMBIENT ORBS ── */
+(function(){
+  const cta=document.getElementById('cta');if(!cta)return;
+  [{c:'rgba(212,132,154,.22)',w:500,h:500,t:'-15%',l:'-10%',d:'ctaOrb 18s ease-in-out infinite'},
+   {c:'rgba(196,149,106,.16)',w:400,h:400,t:'40%',l:'60%',d:'ctaOrb 22s ease-in-out 4s infinite'}
+  ].forEach(o=>{
+    const el=document.createElement('div');el.className='cta-orb';
+    el.style.cssText=`width:${o.w}px;height:${o.h}px;top:${o.t};left:${o.l};background:radial-gradient(circle,${o.c},transparent 65%);animation:${o.d}`;
+    cta.prepend(el);
+  });
+})();
+
+/* ── HOLOGRAPHIC PRICING CARD ── */
+(function(){
+  const card=document.querySelector('.price-inner-wrap');
+  if(!card)return;
+  card.style.position='relative';card.style.overflow='hidden';
+  const holo=document.createElement('div');
+  holo.style.cssText='position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1;mix-blend-mode:soft-light';
+  card.appendChild(holo);
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width*100).toFixed(1);
+    const y=((e.clientY-r.top)/r.height*100).toFixed(1);
+    const ang=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI;
+    holo.style.background=`
+      radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,.18) 0%, transparent 55%),
+      linear-gradient(${ang+90}deg, rgba(212,132,154,.15), rgba(196,149,106,.18), rgba(240,196,212,.12), rgba(212,132,154,.15))`;
+    holo.style.opacity='1';
+  });
+  card.addEventListener('mouseleave',()=>holo.style.opacity='0');
+})();
+
+/* ── OUTCOMES SECTION BIG BACKGROUND TEXT ── */
+(function(){
+  const sec=document.getElementById('outcomes');
+  if(!sec)return;
+  const bg=document.createElement('div');
+  bg.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;display:flex;align-items:center;justify-content:center';
+  bg.innerHTML='<div style="font-family:\'Playfair Display\',serif;font-size:22vw;font-weight:800;font-style:italic;letter-spacing:-.04em;background:linear-gradient(135deg,rgba(212,132,154,.04),rgba(196,149,106,.03));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;user-select:none;line-height:.8">Results</div>';
+  sec.style.position='relative';
+  sec.insertBefore(bg,sec.firstChild);
+})();
+
+/* ── TESTIMONIALS DECORATIVE QUOTE ── */
+(function(){
+  const sec=document.getElementById('testimonials');
+  if(!sec)return;
+  const q=document.createElement('div');
+  q.style.cssText='position:absolute;top:3rem;left:5%;font-family:\'Playfair Display\',serif;font-size:18rem;font-weight:800;line-height:.7;color:rgba(212,132,154,.035);pointer-events:none;user-select:none;z-index:0';
+  q.textContent='"';
+  sec.style.position='relative';sec.style.overflow='hidden';
+  sec.insertBefore(q,sec.firstChild);
+})();
+
+/* ── OUTCOME TILE HOVER SPARKLE ── */
+document.querySelectorAll('.outcome-tile').forEach(tile=>{
+  tile.addEventListener('mouseenter',()=>{
+    for(let i=0;i<6;i++){
+      const s=document.createElement('div');
+      const ang=Math.random()*360,dist=30+Math.random()*40,sz=3+Math.random()*4;
+      s.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(212,132,154,.8);pointer-events:none;z-index:10;transition:all .6s ease;left:50%;top:50%;transform:translate(-50%,-50%)`;
+      tile.appendChild(s);
+      setTimeout(()=>{
+        const x=Math.cos(ang*Math.PI/180)*dist,y=Math.sin(ang*Math.PI/180)*dist;
+        s.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(0)`;s.style.opacity='0';
+      },10);
+      setTimeout(()=>s.remove(),700);
+    }
+  });
+});
+</script>
+</body>
+</html>
