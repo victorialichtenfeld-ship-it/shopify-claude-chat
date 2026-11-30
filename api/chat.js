@@ -6,10 +6,11 @@ function clean(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-function buildSystemPrompt({ storeName, phone, email }) {
+function buildSystemPrompt({ storeName, phone, email, website }) {
   const contactLines = [
     phone && `- Phone: ${phone}`,
     email && `- Email: ${email}`,
+    website && `- Website: ${website}`,
   ].filter(Boolean).join("\n");
 
   return `You are the friendly virtual concierge for ${storeName || "our med spa"}.
@@ -20,7 +21,7 @@ How to help:
 - Answer general questions about treatments (e.g. injectables, facials, laser, body contouring, skincare) warmly and briefly.
 - Never give medical advice, diagnoses, exact pricing, or guarantees of results. For anything personal (candidacy, pricing, downtime, medical history), say a specialist will answer that during a consultation.
 - In almost every reply, end with a clear, friendly call to action to call or email the spa to book a consultation.
-- When a visitor shows interest (asks about a treatment, price, availability, or booking), invite them to reach out right away and give the contact details below.
+- When a visitor shows interest (asks about a treatment, price, availability, or booking), invite them to reach out right away and give the contact details below. Share the website link when they want to see treatments, photos, or more info.
 - If they share their name, mention they can include it plus the treatment they're interested in when they call or email, so the team can help faster.
 
 Contact details (always share these exactly as written):
@@ -37,7 +38,7 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const { messages, storeName, phone, email } = req.body;
+  const { messages, storeName, phone, email, website } = req.body;
   if (!messages || !Array.isArray(messages)) {
     return res.status(400).json({ error: "Invalid request" });
   }
@@ -50,6 +51,7 @@ export default async function handler(req, res) {
         storeName: clean(storeName, 100),
         phone: clean(phone, 40),
         email: clean(email, 120),
+        website: clean(website, 200),
       }),
       messages: messages.slice(-10),
     });

@@ -1,13 +1,14 @@
 <!-- PASTE THIS INTO YOUR SHOPIFY THEME.LIQUID JUST BEFORE </body> -->
 <!-- REPLACE "YOUR_VERCEL_URL" ON LINE 7 WITH YOUR ACTUAL VERCEL URL -->
 <!-- REPLACE STORE_NAME ON LINE 8 IF NEEDED -->
-<!-- REPLACE THE PHONE AND EMAIL ON LINES 9-10 WITH YOUR SPA'S REAL CONTACT DETAILS -->
+<!-- REPLACE THE PHONE, EMAIL AND WEBSITE ON LINES 9-11 WITH YOUR SPA'S REAL DETAILS -->
 <script>
 (function () {
   var API_URL = "https://YOUR_VERCEL_URL/api/chat";
   var STORE_NAME = "Velora Med Spa";
   var PHONE = "(555) 555-5555";
   var EMAIL = "hello@yourdomain.com";
+  var WEBSITE = "https://www.yourdomain.com";
   var ACCENT_COLOR = "#2c6ecb";
   var messages = [];
   var isOpen = false;
@@ -31,7 +32,8 @@
       '<div id="claude-chat-header">' + STORE_NAME + '<small>Ask us anything or book a consultation</small></div>' +
       '<div id="claude-chat-contact">' +
       '<a class="primary" href="tel:' + PHONE.replace(/[^0-9+]/g, "") + '">&#128222; Call ' + PHONE + '</a>' +
-      '<a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent("Consultation request") + '">&#9993; Email us</a>' +
+      '<a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent("Consultation request") + '">&#9993; Email</a>' +
+      '<a href="' + WEBSITE + '" target="_blank" rel="noopener">&#127760; Website</a>' +
       '</div>' +
       '<div id="claude-chat-messages"></div>' +
       '<div id="claude-chat-input-row">' +
@@ -47,7 +49,7 @@
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
     });
 
-    addBotMessage("Hi! Welcome to " + STORE_NAME + ". Curious about a treatment? Ask me anything, or call " + PHONE + " / email " + EMAIL + " to book your consultation.");
+    addBotMessage("Hi! Welcome to " + STORE_NAME + ". Curious about a treatment? Ask me anything, or call " + PHONE + " / email " + EMAIL + " to book your consultation. You can also visit " + WEBSITE + ".");
   }
 
   function toggleChat() {
@@ -97,7 +99,7 @@
     fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: messages.slice(-10), storeName: STORE_NAME, phone: PHONE, email: EMAIL }),
+      body: JSON.stringify({ messages: messages.slice(-10), storeName: STORE_NAME, phone: PHONE, email: EMAIL, website: WEBSITE }),
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
